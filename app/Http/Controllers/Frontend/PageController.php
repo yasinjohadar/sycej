@@ -24,6 +24,24 @@ class PageController extends Controller
         ]);
     }
 
+    /**
+     * The redesigned home page, previewed at /{locale}/home-next until it is approved.
+     */
+    public function homeNext(): View
+    {
+        return view('frontend.pages.home-next', [
+            'mediaItems' => FrontendSite::homeMedia(),
+            'latestPosts' => BlogPost::query()
+                ->published()
+                ->where('language', app()->getLocale())
+                ->with('category')
+                ->latest('published_at')
+                ->latest('id')
+                ->limit(3)
+                ->get(),
+        ]);
+    }
+
     public function about(): View
     {
         return view('frontend.pages.about');
@@ -67,5 +85,10 @@ class PageController extends Controller
     public function governance(): View
     {
         return view('frontend.pages.governance');
+    }
+
+    public function membership(): View
+    {
+        return view('frontend.pages.membership');
     }
 }

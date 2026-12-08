@@ -22,6 +22,8 @@ Route::prefix('{locale}')
     ->name('frontend.')
     ->group(function () {
         Route::get('/', [PageController::class, 'home'])->name('home');
+        // Draft of the new home page, kept off the navigation until it is approved.
+        Route::get('home-next', [PageController::class, 'homeNext'])->name('home_next');
         Route::get('about', [PageController::class, 'about'])->name('about');
         Route::get('areas', [PageController::class, 'areas'])->name('areas');
         Route::get('programs', [PageController::class, 'programs'])->name('programs');
@@ -30,6 +32,11 @@ Route::prefix('{locale}')
         Route::get('team', [PageController::class, 'team'])->name('team');
         Route::get('partners', [PageController::class, 'partners'])->name('partners');
         Route::get('governance', [PageController::class, 'governance'])->name('governance');
+        Route::get('membership-partnerships', [PageController::class, 'membership'])->name('membership');
+        // The section's three paths also answer on their own short URLs.
+        foreach (['membership', 'partnerships', 'support'] as $path) {
+            Route::get($path, fn () => redirect()->to(route('frontend.membership').'#'.$path))->name('membership.'.$path);
+        }
         Route::get('blog', [BlogController::class, 'index'])->name('blog');
         Route::get('blog/category/{slug}', [BlogController::class, 'category'])->name('blog.category');
         Route::get('blog/tag/{slug}', [BlogController::class, 'tag'])->name('blog.tag');

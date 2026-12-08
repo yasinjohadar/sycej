@@ -3,6 +3,24 @@
 {{-- Line icons for the public site. One stroke style so every page icon reads as one family. --}}
 <svg {{ $attributes->class('fe-icon') }} width="{{ $size }}" height="{{ $size }}" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     @switch($name)
+        @case('badge')
+            <rect x="7" y="11" width="34" height="27" rx="4"/>
+            <path d="M19 11V8h10v3"/>
+            <circle cx="18" cy="23" r="4"/>
+            <path d="M11.5 33c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M29 21h7M29 27h5"/>
+            @break
+        @case('support')
+            <path d="M24 22l-6-6a4 4 0 0 1 6-5.3 4 4 0 0 1 6 5.3z"/>
+            <path d="M5 30h6l6 6h12a3 3 0 0 0 0-6h-7"/>
+            <path d="M22 30h-3M29 33l9-5a3 3 0 0 1 3.5 4.8L32 40H17"/>
+            @break
+        @case('star')
+            <path d="M24 6l5.4 11 12.1 1.8-8.7 8.5 2 12L24 33.6l-10.8 5.7 2-12-8.7-8.5 12.1-1.8z"/>
+            @break
+        @case('box')
+            <path d="M24 5l16 8v22l-16 8-16-8V13z"/>
+            <path d="M8 13l16 8 16-8M24 21v22M16 9l16 8"/>
+            @break
         @case('justice')
             <path d="M24 7v33M14 40h20M10 14h28"/>
             <path d="M10 14l-6 13a6 6 0 0 0 12 0zM38 14l-6 13a6 6 0 0 0 12 0z"/>

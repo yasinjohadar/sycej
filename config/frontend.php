@@ -31,6 +31,7 @@ return [
         'blog',
         'team',
         'partners',
+        'membership',
         'governance',
         'contact',
     ],

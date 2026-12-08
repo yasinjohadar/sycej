@@ -1,0 +1,569 @@
+/*
+ * Draft home page (/{locale}/home-next). Reuses the home hero, intro card and
+ * the membership path cards; adds numbered section heads, vision & mission,
+ * the problem-to-solution path, six areas and four issues.
+ */
+
+/* ---------- Draft ribbon ---------- */
+
+.fe-hn-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 10px 16px;
+    background: #d9a53b;
+    color: #1d1404;
+    font-family: var(--fe-font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* ---------- Numbered section heads ---------- */
+
+.fe-hn-num {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 36px;
+    block-size: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #257c93, #52ad84);
+    color: #fff;
+    font-family: var(--fe-font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.fe-hn-head {
+    display: grid;
+    gap: 14px;
+    max-inline-size: 80ch;
+    margin-block-end: clamp(28px, 4vw, 44px);
+}
+
+.fe-hn-head__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: var(--fe-heading);
+    font-family: var(--fe-font-display);
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.fe-section--ink .fe-hn-head__kicker,
+.fe-hn-programs .fe-hn-head__kicker {
+    color: #fff;
+}
+
+.fe-hn-head__lead {
+    margin: 0;
+    color: var(--fe-text);
+    font-size: 1.1rem;
+    line-height: 1.9;
+}
+
+.fe-section--ink .fe-hn-head__lead {
+    color: rgba(230, 240, 241, 0.75);
+}
+
+.fe-hn-anchor {
+    scroll-margin-block-start: calc(var(--fe-header-h) + 8px);
+}
+
+/* ---------- 02 · Vision, mission and the path ---------- */
+
+.fe-hn-vm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-block-start: 8px;
+}
+
+.fe-hn-vm__card {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 22px;
+    border: 1px solid var(--fe-line);
+    border-block-start: 3px solid var(--fe-mint);
+    border-radius: 18px;
+    background: var(--fe-surface);
+}
+
+.fe-hn-vm__card:last-child {
+    border-block-start-color: var(--fe-sea);
+}
+
+.fe-hn-vm__card h3 {
+    font-size: 1.12rem;
+}
+
+.fe-hn-vm__card p {
+    margin: 0;
+    color: var(--fe-muted);
+    font-size: 0.96rem;
+    line-height: 1.85;
+}
+
+.fe-hn-vm__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 13px;
+    background: var(--fe-accent-soft);
+    color: var(--fe-accent);
+}
+
+.fe-hn-path {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+    overflow: hidden;
+    margin-block-start: clamp(36px, 5vw, 56px);
+    padding: clamp(28px, 4vw, 48px);
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse 50% 80% at 0% 100%, rgba(82, 173, 132, 0.28), transparent 65%),
+        radial-gradient(ellipse 60% 70% at 100% 0%, rgba(37, 124, 147, 0.4), transparent 65%),
+        linear-gradient(155deg, var(--fe-hero-a), var(--fe-hero-b));
+    box-shadow: 0 34px 70px -40px rgba(15, 36, 56, 0.85);
+    color: rgba(230, 240, 241, 0.8);
+}
+
+.fe-hn-path__dots {
+    z-index: -1;
+    color: rgba(143, 224, 185, 0.16);
+}
+
+.fe-hn-path__head {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+}
+
+.fe-hn-path__badge {
+    display: grid;
+    place-items: center;
+    inline-size: 60px;
+    block-size: 60px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #257c93, #52ad84);
+    box-shadow: 0 14px 30px -12px rgba(82, 173, 132, 0.8);
+    color: #fff;
+}
+
+.fe-hn-path__head h3 {
+    color: #fff;
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+}
+
+.fe-hn-path__head p {
+    margin: 0;
+    color: rgba(230, 240, 241, 0.72);
+    line-height: 1.85;
+}
+
+/* Two rows of three; the arrows point along each row. */
+.fe-hn-path__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 26px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fe-hn-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-block-size: 92px;
+    padding: 18px 18px;
+    border: 1px solid rgba(143, 224, 185, 0.16);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(6px);
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s, background 0.3s;
+}
+
+.fe-hn-step:hover {
+    border-color: rgba(143, 224, 185, 0.5);
+    background: rgba(82, 173, 132, 0.12);
+    transform: translateY(-4px);
+}
+
+.fe-hn-step:not(:nth-child(3n))::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: -18px;
+    inline-size: 9px;
+    block-size: 9px;
+    border-block-start: 2px solid var(--fe-mint);
+    border-inline-end: 2px solid var(--fe-mint);
+    transform: translateY(-50%) rotate(45deg);
+}
+
+[dir='rtl'] .fe-hn-step:not(:nth-child(3n))::after {
+    transform: translateY(-50%) rotate(-135deg);
+}
+
+.fe-hn-step__num {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: 14px;
+    color: rgba(143, 224, 185, 0.35);
+    font-family: var(--fe-font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.fe-hn-step__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 50px;
+    block-size: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #257c93, #52ad84);
+    box-shadow: 0 0 0 6px rgba(82, 173, 132, 0.14);
+    color: #fff;
+    transition: box-shadow 0.3s;
+}
+
+.fe-hn-step:hover .fe-hn-step__icon {
+    box-shadow: 0 0 0 8px rgba(82, 173, 132, 0.25);
+}
+
+.fe-hn-step__title {
+    color: #fff;
+    font-family: var(--fe-font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* ---------- 03 · Areas of work ---------- */
+
+.fe-hn-pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fe-hn-pillars li {
+    padding: 8px 18px;
+    border: 1px solid rgba(143, 224, 185, 0.35);
+    border-radius: 999px;
+    background: rgba(82, 173, 132, 0.12);
+    color: var(--fe-mint-light);
+    font-family: var(--fe-font-display);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.fe-hn-areas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+}
+
+.fe-hn-area {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    overflow: hidden;
+    padding: 26px;
+    border: 1px solid rgba(143, 224, 185, 0.14);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.04);
+    transition: border-color 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.fe-hn-area:hover {
+    border-color: rgba(143, 224, 185, 0.45);
+    transform: translateY(-5px);
+}
+
+.fe-hn-area__num {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-end: 20px;
+    color: rgba(143, 224, 185, 0.14);
+    font-family: var(--fe-font-display);
+    font-size: 3.6rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.fe-hn-area__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 54px;
+    block-size: 54px;
+    margin-block-end: 4px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #257c93, #52ad84);
+    color: #fff;
+}
+
+.fe-hn-area h3 {
+    font-size: 1.12rem;
+}
+
+.fe-hn-area p {
+    margin: 0;
+    color: rgba(230, 240, 241, 0.72);
+    font-size: 0.94rem;
+    line-height: 1.8;
+}
+
+/* ---------- 04 · Issues ---------- */
+
+.fe-hn-issues {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-block-end: 30px;
+}
+
+.fe-hn-issue {
+    --issue: #257c93;
+
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    overflow: hidden;
+    padding: 26px 22px;
+    border: 1px solid var(--fe-line);
+    border-block-start: 4px solid var(--issue);
+    border-radius: 22px;
+    background: var(--fe-surface);
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s;
+}
+
+.fe-hn-issue:hover {
+    box-shadow: var(--fe-lift);
+    transform: translateY(-5px);
+}
+
+.fe-hn-issue--soil {
+    --issue: #8a6a3b;
+}
+
+.fe-hn-issue--water {
+    --issue: #257c93;
+}
+
+.fe-hn-issue--air {
+    --issue: #5f7d95;
+}
+
+.fe-hn-issue--climate {
+    --issue: #d08a2c;
+}
+
+.fe-hn-issue__ghost {
+    position: absolute;
+    inset-block-end: -30px;
+    inset-inline-end: -30px;
+    z-index: -1;
+    color: color-mix(in srgb, var(--issue) 10%, transparent);
+}
+
+.fe-hn-issue__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 52px;
+    block-size: 52px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--issue) 14%, transparent);
+    color: var(--issue);
+}
+
+.fe-hn-issue h3 {
+    font-size: 1.08rem;
+}
+
+.fe-hn-issue p {
+    margin: 0;
+    color: var(--fe-muted);
+    font-size: 0.94rem;
+    line-height: 1.8;
+}
+
+/* ---------- 05 · Knowledge & 06 · Programs ---------- */
+
+.fe-hn-duo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.fe-hn-know,
+.fe-hn-programs {
+    display: grid;
+    align-content: start;
+    gap: 18px;
+    padding: clamp(26px, 3.5vw, 40px);
+    border-radius: 24px;
+}
+
+.fe-hn-know {
+    border: 1px solid var(--fe-line);
+    background: var(--fe-surface);
+}
+
+.fe-hn-know__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fe-hn-know__list a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--fe-line);
+    border-radius: 16px;
+    background: var(--fe-bg);
+    color: var(--fe-heading);
+    font-family: var(--fe-font-display);
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.fe-hn-know__list a:hover {
+    border-color: var(--fe-mint);
+    transform: translateY(-3px);
+}
+
+.fe-hn-know__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 42px;
+    block-size: 42px;
+    border-radius: 12px;
+    background: var(--fe-accent-soft);
+    color: var(--fe-accent);
+}
+
+.fe-hn-programs {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(37, 124, 147, 0.4), transparent 65%),
+        linear-gradient(155deg, var(--fe-hero-a), var(--fe-hero-b));
+    color: rgba(230, 240, 241, 0.8);
+}
+
+.fe-hn-programs__dots {
+    z-index: -1;
+    color: rgba(143, 224, 185, 0.16);
+}
+
+.fe-hn-programs__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 64px;
+    block-size: 64px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #257c93, #52ad84);
+    color: #fff;
+}
+
+.fe-hn-programs p:not(.fe-hn-head__kicker) {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+.fe-hn-programs .fe-btn {
+    justify-self: start;
+}
+
+/* ---------- 07 · Media ---------- */
+
+.fe-hn-medialinks {
+    margin-block-end: 28px;
+}
+
+.fe-hn-posts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-block-start: 28px;
+}
+
+/* ---------- 08 · Get involved ---------- */
+
+[dir='rtl'] .fe-hn-arrow {
+    transform: scaleX(-1);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+    .fe-hn-path {
+        grid-template-columns: 1fr;
+    }
+
+    .fe-hn-issues {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .fe-hn-areas,
+    .fe-hn-posts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fe-hn-duo {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .fe-hn-vm,
+    .fe-hn-areas,
+    .fe-hn-issues,
+    .fe-hn-know__list,
+    .fe-hn-posts {
+        grid-template-columns: 1fr;
+    }
+
+    .fe-hn-path__list {
+        grid-template-columns: 1fr;
+    }
+
+    .fe-hn-step:not(:nth-child(3n))::after {
+        display: none;
+    }
+}

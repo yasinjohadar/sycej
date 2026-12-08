@@ -37,7 +37,7 @@ class FrontendPagesTest extends TestCase
      */
     private static function pageKeys(): array
     {
-        return ['home', 'about', 'areas', 'programs', 'knowledge', 'media', 'team', 'partners', 'governance', 'contact'];
+        return ['home', 'about', 'areas', 'programs', 'knowledge', 'media', 'team', 'partners', 'membership', 'governance', 'contact'];
     }
 
     #[DataProvider('pagesProvider')]
@@ -321,6 +321,103 @@ class FrontendPagesTest extends TestCase
                 ->assertSee('href="#'.$area['key'].'"', false)
                 ->assertSee('id="'.$area['key'].'"', false);
         }
+    }
+
+    #[DataProvider('localesProvider')]
+    public function test_the_membership_page_shows_every_path_with_its_details(string $locale): void
+    {
+        $response = $this->get(route('frontend.membership', ['locale' => $locale]))->assertOk();
+        $content = $response->getContent();
+
+        foreach (trans('frontend.membership.paths', [], $locale) as $path) {
+            $this->assertStringContainsString('href="#'.$path['key'].'"', $content);
+            $this->assertStringContainsString('id="'.$path['key'].'"', $content);
+            $response->assertSee($path['card']);
+        }
+
+        foreach (['individual.categories', 'institutional.types', 'support.tracks', 'safeguards.items'] as $group) {
+            foreach (trans('frontend.membership.'.$group, [], $locale) as $item) {
+                $response->assertSee($item['title']);
+            }
+        }
+
+        $response
+            ->assertSee(trans('frontend.membership.individual.notice', [], $locale))
+            ->assertSee(trans('frontend.membership.approved.title', [], $locale))
+            ->assertSee('href="'.route('frontend.contact', ['locale' => $locale, 'topic' => 'membership']).'"', false)
+            ->assertSee('href="'.route('frontend.contact', ['locale' => $locale, 'topic' => 'partnership']).'"', false)
+            ->assertSee('href="'.route('frontend.contact', ['locale' => $locale, 'topic' => 'support']).'"', false);
+    }
+
+    public function test_the_membership_page_is_linked_from_the_navigation_and_footer(): void
+    {
+        $content = $this->get(route('frontend.home', ['locale' => 'ar']))->assertOk()->getContent();
+        $url = 'href="'.route('frontend.membership', ['locale' => 'ar']).'"';
+
+        $this->assertSame(2, substr_count($content, $url), 'Linked once in the navigation and once in the footer.');
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function membershipPathsProvider(): array
+    {
+        return ['membership' => ['membership'], 'partnerships' => ['partnerships'], 'support' => ['support']];
+    }
+
+    #[DataProvider('membershipPathsProvider')]
+    public function test_each_membership_path_url_opens_its_section(string $path): void
+    {
+        $this->get('/en/'.$path)
+            ->assertRedirect(route('frontend.membership', ['locale' => 'en']).'#'.$path);
+    }
+
+    public function test_the_contact_form_preselects_a_topic_from_the_link(): void
+    {
+        $this->get(route('frontend.contact', ['locale' => 'ar', 'topic' => 'membership']))
+            ->assertOk()
+            ->assertSee('value="membership" checked', false);
+    }
+
+    public function test_the_contact_form_ignores_an_unknown_topic_in_the_link(): void
+    {
+        $this->get(route('frontend.contact', ['locale' => 'ar', 'topic' => 'spam']))
+            ->assertOk()
+            ->assertSee('value="general" checked', false)
+            ->assertDontSee('value="spam"', false);
+    }
+
+    #[DataProvider('localesProvider')]
+    public function test_the_draft_home_page_shows_every_section(string $locale): void
+    {
+        $response = $this->get(route('frontend.home_next', ['locale' => $locale]))
+            ->assertOk()
+            ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
+            ->assertSee('class="fe-homehero"', false)
+            ->assertSee(trans('frontend.home_next.hero.mark', [], $locale))
+            ->assertSee(trans('frontend.home_next.about.vision', [], $locale))
+            ->assertSee(trans('frontend.home_next.about.mission', [], $locale))
+            ->assertSee(trans('frontend.home_next.programs.lead', [], $locale))
+            ->assertSee(trans('frontend.home_next.media.lead', [], $locale))
+            ->assertDontSee('fe-hn-contact', false);
+
+        foreach (['about.path', 'areas.items', 'issues.items', 'knowledge.items', 'join.items'] as $group) {
+            foreach (trans('frontend.home_next.'.$group, [], $locale) as $item) {
+                $response->assertSee($item['title']);
+            }
+        }
+
+        foreach (trans('frontend.home_next.join.items', [], $locale) as $path) {
+            $response->assertSee('href="'.route('frontend.membership', ['locale' => $locale]).'#'.$path['key'].'"', false);
+        }
+    }
+
+    public function test_the_draft_home_page_stays_out_of_the_navigation(): void
+    {
+        $this->get(route('frontend.home', ['locale' => 'ar']))
+            ->assertOk()
+            ->assertDontSee(route('frontend.home_next', ['locale' => 'ar']))
+            ->assertDontSee('noindex', false);
     }
 
     #[DataProvider('localesProvider')]

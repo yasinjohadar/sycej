@@ -2,7 +2,7 @@
     $otherLocale = app()->getLocale() === 'ar' ? 'en' : 'ar';
     $linkGroups = [
         __('frontend.footer.about_group') => ['about', 'areas', 'programs', 'team', 'governance'],
-        __('frontend.footer.knowledge_group') => ['knowledge', 'blog', 'media', 'partners'],
+        __('frontend.footer.knowledge_group') => ['knowledge', 'blog', 'media', 'partners', 'membership'],
     ];
     $contactRows = [
         ['icon' => 'location', 'value' => $contact['location'], 'href' => null, 'ltr' => false],

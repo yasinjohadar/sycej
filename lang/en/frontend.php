@@ -19,6 +19,7 @@ return [
         'blog' => 'Blog',
         'team' => 'Team & Experience',
         'partners' => 'Cooperation & Partnerships',
+        'membership' => 'Membership & Partnerships',
         'governance' => 'Governance',
         'contact' => 'Contact',
     ],
@@ -141,6 +142,98 @@ return [
         'contact' => [
             'title' => 'Let’s talk',
             'lead' => 'For questions or ideas for cooperation, we would be glad to hear from you.',
+        ],
+    ],
+
+    /*
+     * Draft of the new home page, served at /{locale}/home-next for review.
+     * Once approved it replaces "home" and this key is renamed.
+     */
+    'home_next' => [
+        'meta' => 'A Syrian initiative bringing together science, engineering and law to protect people’s right to a healthy environment.',
+        'preview' => 'Draft home page under review',
+        'hero' => [
+            'title' => 'When confronting environmental harm becomes',
+            'mark' => 'a defense of rights',
+            'lead' => 'The safety of the water we drink, the soil we farm and the air we breathe is tied to our health, our livelihoods and the future of our communities. We work to understand environmental problems, document their impacts and offer practical solutions to prevent, reduce and remedy harm — safeguarding everyone’s right to a healthy environment.',
+            'about' => 'About the Center',
+            'areas' => 'Our areas of work',
+        ],
+        'about' => [
+            'title' => 'Who we are',
+            'statement' => 'We link the protection of environmental rights with engineering solutions and public policy.',
+            'paragraphs' => [
+                'The Syrian Center for Environmental and Climate Justice is a Syrian initiative whose work covers all of Syria’s governorates.',
+                'The Center brings together scientific knowledge with engineering and legal expertise to study environmental issues, support communities’ rights, and help address pollution, climate risks and environmental recovery.',
+                'We seek to ensure that decisions on recovery, reconstruction and development rest on science, law, justice and community participation.',
+            ],
+            'vision_title' => 'Our vision',
+            'vision' => 'Working so that people in Syria enjoy their right to a healthy environment, its natural resources are protected, and its environmental and development decisions rest on science, law and justice.',
+            'mission_title' => 'Our mission',
+            'mission' => 'Turning knowledge and evidence into practical technical and legal solutions and policies, and helping prevent harm and address its causes together with the competent authorities and local communities.',
+            'path_title' => 'From problem to solution',
+            'path_lead' => 'We seek to support the implementation of solutions and follow their impact, within the means available.',
+            'path' => [
+                ['icon' => 'eye', 'title' => 'We monitor'],
+                ['icon' => 'knowledge', 'title' => 'We document'],
+                ['icon' => 'research', 'title' => 'We analyze causes'],
+                ['icon' => 'justice', 'title' => 'We assess alternatives'],
+                ['icon' => 'programs', 'title' => 'We propose remedies and prevention'],
+                ['icon' => 'check', 'title' => 'We support delivery and track impact'],
+            ],
+        ],
+        'areas' => [
+            'title' => 'Our areas of work',
+            'pillars' => ['Knowledge & evidence', 'Rights & law', 'Solutions & action'],
+            'items' => [
+                ['icon' => 'justice', 'title' => 'Environmental and climate justice and rights', 'points' => ['Promoting the right to a healthy environment, supporting communities affected by pollution and climate risks, facilitating access to information and participation in environmental decisions, and protecting the rights of future generations.']],
+                ['icon' => 'governance', 'title' => 'Environmental law, legislation and policy', 'points' => ['Studying legislation, analyzing gaps and proposing improvements to laws, policies and governance.', 'Supporting access to justice and legal assistance in cooperation with licensed lawyers and within legal mandates.']],
+                ['icon' => 'research', 'title' => 'Environmental studies, research and assessment', 'points' => ['Preparing technical and scientific studies, assessing environmental and health risks, and analyzing the social and economic impacts of pollution.', 'Reviewing environmental and social impact assessments and studying alternatives and suitable prevention and remediation measures.']],
+                ['icon' => 'eye', 'title' => 'Environmental monitoring, documentation and data', 'points' => ['Monitoring pollution sources, documenting damage, analyzing data and producing maps using field monitoring, remote sensing and reliable sources of information.']],
+                ['icon' => 'climate', 'title' => 'Solutions, environmental recovery and climate action', 'points' => ['Developing engineering solutions for waste, water, soil and industrial pollution problems.', 'Helping prepare plans for pollution reduction, rehabilitation of damaged sites, climate adaptation, circular economy and post-conflict recovery, and supporting their implementation with the competent authorities.']],
+                ['icon' => 'team', 'title' => 'Capacity building and community participation', 'points' => ['Building the capacities of engineers, lawyers, researchers and students, and raising awareness of environmental rights.', 'Organizing training, dialogues and community initiatives, and exchanging expertise with local and international institutions.']],
+            ],
+        ],
+        'issues' => [
+            'title' => 'Environmental issues in Syria',
+            'lead' => 'We address Syria’s environmental problems from a scientific and rights-based perspective, focusing on identifying their causes, the practical options for addressing them, and protecting the communities affected.',
+            'items' => [
+                ['icon' => 'box', 'tone' => 'soil', 'title' => 'Waste management and pollution', 'body' => 'Informal dumpsites, waste burning, hazardous waste and rubble — and improving management, treatment, recovery and emission reduction.'],
+                ['icon' => 'water', 'tone' => 'water', 'title' => 'Water and soil', 'body' => 'Water pollution and depletion, sanitation, degradation of farmland, and protecting soil, biodiversity and ecosystems.'],
+                ['icon' => 'air', 'tone' => 'air', 'title' => 'Industrial pollution and environmental impact assessment', 'body' => 'Air and water pollution from industrial and oil activities, exposure and risk assessment, and identifying options for pollution reduction and environmental remediation.'],
+                ['icon' => 'climate', 'tone' => 'climate', 'title' => 'Climate change and environmental recovery', 'body' => 'Drought, floods and the environmental impacts of conflict; adaptation and emission reduction; restoring damaged sites and planning a green recovery.'],
+            ],
+            'cta' => 'Explore environmental issues',
+        ],
+        'knowledge' => [
+            'title' => 'Knowledge & Publications',
+            'lead' => 'We make environmental knowledge clear and usable for researchers, professionals, decision-makers and everyone concerned with the environment in Syria.',
+            'items' => [
+                ['icon' => 'research', 'title' => 'Studies and reports'],
+                ['icon' => 'message', 'title' => 'Position papers'],
+                ['icon' => 'justice', 'title' => 'Environmental legislation'],
+                ['icon' => 'location', 'title' => 'Maps and data'],
+            ],
+        ],
+        'programs' => [
+            'title' => 'Programs & Initiatives',
+            'lead' => 'We seek to develop applied programs that link documentation and studies to real problems, test possible solutions and support their implementation with the relevant parties — alongside training and knowledge exchange.',
+            'cta' => 'Explore programs and initiatives',
+        ],
+        'media' => [
+            'title' => 'The Center in the media',
+            'lead' => 'Articles, interviews and awareness materials on environmental and climate issues in Syria, explaining how they relate to people’s health, rights and the decisions that shape their lives.',
+            'videos' => 'Videos & interviews',
+            'articles' => 'Articles & news',
+        ],
+        'join' => [
+            'title' => 'Get involved',
+            'lead' => 'Tackling environmental problems takes engineers, lawyers, researchers, institutions and local communities working together. We are building a national and international network that shares knowledge and develops joint, workable solutions for Syria.',
+            'items' => [
+                ['key' => 'membership', 'icon' => 'badge', 'title' => 'Membership & expert network', 'body' => 'For professionals, researchers, students and anyone who wishes to contribute their knowledge and experience to the Center’s areas of work.', 'cta' => 'Express interest in membership'],
+                ['key' => 'partnerships', 'icon' => 'partners', 'title' => 'Institutional partnerships', 'body' => 'For universities, research centers, professional bodies, public institutions and organizations wishing to cooperate on studies, scientific and legal support, policy development, capacity building and joint solutions.', 'cta' => 'Cooperation & partnerships'],
+                ['key' => 'support', 'icon' => 'support', 'title' => 'Support & sponsorship', 'body' => 'For parties interested in institutional funding, project and study funding, or technical, in-kind and expert support — while preserving the Center’s independence and transparency.', 'cta' => 'Get in touch about support'],
+            ],
         ],
     ],
 
@@ -358,6 +451,131 @@ return [
         ],
     ],
 
+    'membership' => [
+        'meta' => 'Individual membership, institutional partnerships, and support and sponsorship at the Syrian Center for Environmental and Climate Justice.',
+        'tagline' => 'A section connecting the Center with Syrian expertise, local and international institutions and donors — keeping individual membership clearly separate from institutional cooperation and financial or technical support.',
+        'paths_title' => 'Three clear ways to take part',
+        'paths_lead' => 'Each path has its own purpose, terms and application form; choose the one that fits who you are and how you want to contribute.',
+        'more' => 'Path details',
+        'paths' => [
+            ['key' => 'membership', 'icon' => 'badge', 'title' => 'Membership', 'card' => 'Individual joining', 'body' => 'For professionals, legal experts, researchers, young people and volunteers who wish to join the Center’s network of expertise.'],
+            ['key' => 'partnerships', 'icon' => 'partners', 'title' => 'Institutional Partnerships', 'card' => 'Cooperation with institutions', 'body' => 'For organizations, universities, research centers, public bodies and the private sector seeking legal, scientific, technical or implementation cooperation.'],
+            ['key' => 'support', 'icon' => 'support', 'title' => 'Support & Sponsorship', 'card' => 'Financial and in-kind support', 'body' => 'For donors and sponsors who wish to support the Center financially, technically or in kind, or to sponsor its events and programs.'],
+        ],
+        'network' => [
+            'title' => 'Target network',
+            'lead' => 'Who we seek to bring into the Center’s network.',
+            'items' => ['Engineers', 'Lawyers', 'Researchers', 'Students', 'Institutions', 'Organizations', 'Private sector'],
+        ],
+        'contribution' => [
+            'title' => 'Areas of contribution',
+            'lead' => 'The fields in which you can contribute with the Center.',
+            'items' => ['Monitoring', 'Documentation', 'Research', 'Law', 'Training', 'Community initiatives'],
+        ],
+        'process' => [
+            'title' => 'How participation works',
+            'lead' => 'Four steps, from reading the policy to receiving a reply.',
+            'steps' => [
+                ['title' => 'Read the policy', 'body' => 'Review the membership and partnership policy, its terms and the privacy policy.'],
+                ['title' => 'Choose your path', 'body' => 'Pick the right path: individual membership, institutional partnership, or support and sponsorship.'],
+                ['title' => 'Submit the application', 'body' => 'Fill in the application form for your path with the requested information.'],
+                ['title' => 'Review and reply', 'body' => 'The Center reviews the application and gets back to the applicant.'],
+            ],
+        ],
+        'individual' => [
+            'kicker' => 'Path one',
+            'title' => 'Membership & Professional Network',
+            'lead' => 'Individual joining and building a network of expertise across the Center’s three areas of work. The categories below are proposals, subject to the statute and to administrative and legal approval.',
+            'categories_title' => 'Proposed categories',
+            'categories' => [
+                ['icon' => 'climate', 'title' => 'Professional', 'alt' => 'مهنية', 'body' => 'Engineers, experts and consultants in environment, climate, water and waste.'],
+                ['icon' => 'justice', 'title' => 'Legal', 'alt' => 'قانونية', 'body' => 'Lawyers and researchers in law, rights and environmental legislation.'],
+                ['icon' => 'research', 'title' => 'Research', 'alt' => 'بحثية', 'body' => 'Academics, researchers, universities and study centers (for individuals; institutions apply through the partnership path).'],
+                ['icon' => 'awareness', 'title' => 'Youth', 'alt' => 'شبابية', 'body' => 'Students, recent graduates and participants in capacity-building programs.'],
+                ['icon' => 'team', 'title' => 'Volunteer', 'alt' => 'تطوعية', 'body' => 'Individuals who wish to contribute to initiatives, documentation and awareness.'],
+                ['icon' => 'star', 'title' => 'Honorary', 'alt' => 'فخرية', 'body' => 'Experts and figures with distinguished contributions, by decision of the management; not necessarily open to application.', 'badge' => 'By management decision'],
+            ],
+            'benefits_title' => 'Proposed areas of participation and benefits',
+            'benefits' => [
+                'Contributing to environmental studies and documentation',
+                'Legal and scientific working groups',
+                'Training and seminars',
+                'Exchanging expertise and community initiatives',
+            ],
+            'benefits_note' => 'Membership is not employment, professional accreditation, or a guarantee of paid opportunities.',
+            'form' => [
+                'title' => 'Membership application form',
+                'lead' => 'The information the form asks applicants for.',
+                'groups' => [
+                    ['title' => 'Core fields', 'items' => ['Full name', 'Email address', 'Country and governorate', 'Specialization', 'Participation category', 'Areas of interest and expertise', 'Proposed contribution']],
+                    ['title' => 'Additional fields', 'items' => ['Employer', 'Phone number (optional)', 'Link to professional profile or CV (optional)']],
+                ],
+                'consent' => 'Explicit consent to the privacy policy and the terms of submission.',
+                'cta' => 'Apply to Join',
+            ],
+            'notice' => 'No fees, grades or official privileges are announced before they are approved. Until the Center is licensed, this section is informational only and formal membership applications are not yet open.',
+        ],
+        'institutional' => [
+            'kicker' => 'Path two',
+            'title' => 'Institutional Partnerships',
+            'lead' => 'Cooperation with local and international institutions in legal, scientific, technical and implementation fields, within each party’s mandate.',
+            'types_title' => 'Types of cooperation and target partners',
+            'types' => [
+                ['icon' => 'justice', 'title' => 'Legal & rights', 'body' => 'Human rights organizations, lawyers’ networks and legal centers.'],
+                ['icon' => 'knowledge', 'title' => 'Scientific & academic', 'body' => 'Universities, research centers, laboratories and joint studies.'],
+                ['icon' => 'globe', 'title' => 'Technical & international', 'body' => 'Environmental bodies, expert networks, capacity building, monitoring and analysis.'],
+                ['icon' => 'governance', 'title' => 'Governmental & implementation', 'body' => 'Public institutions, municipalities, organizations and the private sector implementing joint initiatives within their mandates.'],
+            ],
+            'form' => [
+                'title' => 'Partnership request form',
+                'lead' => 'The information an institution provides when proposing cooperation.',
+                'groups' => [
+                    ['title' => 'Institution details', 'items' => ['Institution name', 'Country', 'Website', 'Link to institutional profile (optional)']],
+                    ['title' => 'Contact and proposal', 'items' => ['Contact person’s name and position', 'Email address', 'Proposed type of cooperation', 'Short description']],
+                ],
+                'cta' => 'Propose a partnership',
+            ],
+        ],
+        'support' => [
+            'kicker' => 'Path three',
+            'title' => 'Support & Sponsorship',
+            'lead' => 'Ways to support the Center’s work financially, technically or in kind, while fully safeguarding its independence.',
+            'tracks_title' => 'Tracks and proposed use',
+            'tracks' => [
+                ['icon' => 'support', 'title' => 'Institutional financial support', 'body' => 'Operating and administrative costs, and institutional capacity development.'],
+                ['icon' => 'research', 'title' => 'Project & study funding', 'body' => 'Grants, field, legal and environmental research, and specific projects.'],
+                ['icon' => 'calendar', 'title' => 'Event sponsorship', 'body' => 'Seminars, workshops, conferences and training programs.'],
+                ['icon' => 'box', 'title' => 'Technical & in-kind support', 'body' => 'Equipment, software, laboratory analysis, expertise and consultancy.'],
+            ],
+            'form' => [
+                'title' => 'Support offer form',
+                'lead' => 'The information a supporting party provides with its offer.',
+                'groups' => [
+                    ['title' => 'Organization details', 'items' => ['Organization name', 'Contact person', 'Email address']],
+                    ['title' => 'Offer or proposal', 'items' => ['Type of support (financial / technical / in-kind)', 'Target area', 'Description of the offer or proposal']],
+                ],
+                'cta' => 'Offer support',
+            ],
+        ],
+        'safeguards' => [
+            'title' => 'Safeguards for the Center’s independence',
+            'lead' => 'Clear rules govern every partnership, contribution and sponsorship.',
+            'items' => [
+                ['icon' => 'team', 'title' => 'Separate roles', 'body' => 'A clear distinction between technical partner, financial donor, sponsor and implementing partner.'],
+                ['icon' => 'eye', 'title' => 'No logos without documentation', 'body' => 'No organization’s logo or name is shown as an approved partner without consent and documentation.'],
+                ['icon' => 'lock', 'title' => 'No donations before the legal framework', 'body' => 'Donations and payments are not enabled before the legal framework has been verified.'],
+                ['icon' => 'justice', 'title' => 'Independence first', 'body' => 'The Center’s independence is protected from conflicts of interest and from funder influence on results.'],
+            ],
+        ],
+        'approved' => [
+            'title' => 'Approved partners',
+            'body' => 'The names and logos of approved partners will appear here once available, after consent and documentation.',
+        ],
+        'links' => [
+            'governance' => ['title' => 'Policies & governance', 'body' => 'Read the governance principles and policies that guide our cooperation with partners.'],
+            'contact' => ['title' => 'A question about taking part?', 'body' => 'Get in touch and we will point you to the right path.'],
+        ],
+    ],
     'governance' => [
         'meta' => 'Governance and transparency at the Syrian Center for Environmental and Climate Justice.',
         'lead' => 'Governance and transparency',
@@ -457,6 +675,8 @@ return [
             'topics' => [
                 'general' => 'General question',
                 'partnership' => 'Partnership',
+                'membership' => 'Membership',
+                'support' => 'Support & sponsorship',
                 'media' => 'Media request',
                 'volunteer' => 'Volunteering',
                 'other' => 'Other',

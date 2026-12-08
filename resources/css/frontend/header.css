@@ -322,11 +322,11 @@ html[lang='en'] .fe-nav__list a {
     font-size: 0.8rem;
 }
 
-/* Eleven links share the row; tighten them on narrower desktops. */
+/* Twelve links share the row; tighten them on narrower desktops. */
 @media (max-width: 1360px) {
     .fe-nav__list a {
-        padding-inline: 9px;
-        font-size: 0.86rem;
+        padding-inline: 7px;
+        font-size: 0.84rem;
     }
 
     html[lang='en'] .fe-nav__list a {

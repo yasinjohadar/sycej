@@ -1,8 +1,17 @@
-@props(['logoUrl'])
+@props(['logoUrl', 'title' => null, 'mark' => null, 'lead' => null, 'actions' => null])
 
 @php
-    $titleWords = preg_split('/\s+/u', trim(__('frontend.home.hero.title')));
-    $lastWord = array_pop($titleWords);
+    // Without a "mark", the title's last word is the highlighted one.
+    $titleText = $title ?? __('frontend.home.hero.title');
+    if ($mark === null) {
+        $titleWords = preg_split('/\s+/u', trim($titleText));
+        $mark = array_pop($titleWords);
+        $titleText = implode(' ', $titleWords);
+    }
+    $actions ??= [
+        ['href' => route('frontend.areas'), 'label' => __('frontend.ui.explore_areas')],
+        ['href' => route('frontend.contact'), 'label' => __('frontend.nav.contact')],
+    ];
     $elements = __('frontend.home.hero.elements');
 @endphp
 
@@ -27,13 +36,14 @@
                 {{ __('frontend.brand.short') }} — {{ \App\Support\FrontendSite::contact()['location'] }}
             </p>
 
-            <h1 class="fe-homehero__title" data-split>{{ implode(' ', $titleWords) }} <span class="fe-mark">{{ $lastWord }}<svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 10C30 3 70 2 117 7" /></svg></span></h1>
+            <h1 class="fe-homehero__title" data-split>{{ $titleText }} <span class="fe-mark">{{ $mark }}<svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 10C30 3 70 2 117 7" /></svg></span></h1>
 
-            <p class="fe-homehero__lead">{{ __('frontend.home.hero.lead') }}</p>
+            <p class="fe-homehero__lead">{{ $lead ?? __('frontend.home.hero.lead') }}</p>
 
             <div class="fe-actions">
-                <a class="fe-btn fe-btn--mint" href="{{ route('frontend.areas') }}">{{ __('frontend.ui.explore_areas') }}</a>
-                <a class="fe-btn fe-btn--glass" href="{{ route('frontend.contact') }}">{{ __('frontend.nav.contact') }}</a>
+                @foreach ($actions as $action)
+                    <a @class(['fe-btn', 'fe-btn--mint' => $loop->first, 'fe-btn--glass' => ! $loop->first]) href="{{ $action['href'] }}">{{ $action['label'] }}</a>
+                @endforeach
             </div>
         </div>
 

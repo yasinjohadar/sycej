@@ -10,7 +10,9 @@
         ['key' => 'phone', 'icon' => 'phone', 'href' => 'tel:'.$contact['phone_dial'], 'value' => $contact['phone'], 'ltr' => true, 'external' => false],
         ['key' => 'location', 'icon' => 'location', 'href' => null, 'value' => $contact['location'], 'ltr' => false, 'external' => false],
     ];
-    $selectedTopic = old('topic', 'general');
+    // Links from other pages (e.g. the membership paths) may preselect a topic with ?topic=.
+    $requestedTopic = request()->query('topic');
+    $selectedTopic = old('topic', in_array($requestedTopic, \App\Http\Requests\Frontend\ContactMessageRequest::TOPICS, true) ? $requestedTopic : 'general');
 @endphp
 
 @section('content')

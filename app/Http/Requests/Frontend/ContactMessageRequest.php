@@ -16,7 +16,7 @@ class ContactMessageRequest extends FormRequest
     /**
      * Optional subjects a visitor can tag the message with.
      */
-    public const TOPICS = ['general', 'partnership', 'media', 'volunteer', 'other'];
+    public const TOPICS = ['general', 'partnership', 'membership', 'support', 'media', 'volunteer', 'other'];
 
     public function authorize(): bool
     {
