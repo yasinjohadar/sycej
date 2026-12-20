@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\HomeIssuesUpdateRequest;
 use App\Http\Requests\Admin\SiteSettingUpdateRequest;
+use App\Models\BlogCategory;
 use App\Models\SiteSetting;
 use App\Models\SocialLink;
 use App\Services\Site\SiteSettingsService;
@@ -24,7 +26,7 @@ class SiteSettingController extends Controller implements HasMiddleware
     {
         return [
             (new Middleware('permission:admin.site-settings.list|admin.site-settings.edit'))->only(['edit']),
-            (new Middleware('permission:admin.site-settings.edit'))->only(['update']),
+            (new Middleware('permission:admin.site-settings.edit'))->only(['update', 'updateHomeIssues']),
         ];
     }
 
@@ -42,6 +44,15 @@ class SiteSettingController extends Controller implements HasMiddleware
             'setting' => $setting->toAdminArray(),
             'socialLinks' => $socialLinks,
             'iconOptions' => config('site.social_icons', []),
+            'homeIssues' => $setting->homeIssues(),
+            'issueOptions' => collect(config('frontend.home_issues'))
+                ->map(fn (string $key) => ['key' => $key, 'title' => $this->issueTitle($key)])
+                ->values(),
+            'blogCategories' => BlogCategory::query()
+                ->where('is_active', true)
+                ->orderBy('name')
+                ->get(['id', 'name'])
+                ->map(fn (BlogCategory $category) => ['id' => $category->id, 'name' => $category->name]),
             'flash' => [
                 'success' => $request->session()->get('success'),
                 'error' => $request->session()->get('error'),
@@ -64,5 +75,34 @@ class SiteSettingController extends Controller implements HasMiddleware
         return redirect()
             ->route('admin.site-settings.edit')
             ->with('success', 'تم حفظ إعدادات الموقع بنجاح.');
+    }
+
+    /**
+     * Pictures and linked blog categories of the home page issue cards.
+     */
+    public function updateHomeIssues(HomeIssuesUpdateRequest $request): RedirectResponse
+    {
+        $issues = [];
+
+        foreach (config('frontend.home_issues') as $key) {
+            $issue = $request->validated('issues.'.$key) ?? [];
+            $issues[$key] = [
+                'image_url' => filled($issue['image_url'] ?? null) ? $issue['image_url'] : null,
+                'blog_category_id' => filled($issue['blog_category_id'] ?? null) ? (int) $issue['blog_category_id'] : null,
+            ];
+        }
+
+        SiteSetting::current()->update(['home_issues' => $issues]);
+
+        return redirect()
+            ->route('admin.site-settings.edit')
+            ->with('success', 'تم حفظ صور وروابط قضايا الصفحة الرئيسية.');
+    }
+
+    private function issueTitle(string $key): string
+    {
+        $item = collect(trans('frontend.home_next.issues.items', [], 'ar'))->firstWhere('key', $key);
+
+        return $item['title'] ?? $key;
     }
 }

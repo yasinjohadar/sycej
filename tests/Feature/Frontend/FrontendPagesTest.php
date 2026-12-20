@@ -335,18 +335,81 @@ class FrontendPagesTest extends TestCase
             $response->assertSee($path['card']);
         }
 
-        foreach (['individual.categories', 'institutional.types', 'support.tracks', 'safeguards.items'] as $group) {
+        foreach (['individual.categories', 'individual.process.steps', 'institutional.types', 'support.tracks', 'volunteer.areas', 'safeguards.items'] as $group) {
             foreach (trans('frontend.membership.'.$group, [], $locale) as $item) {
                 $response->assertSee($item['title']);
             }
         }
 
         $response
-            ->assertSee(trans('frontend.membership.individual.notice', [], $locale))
             ->assertSee(trans('frontend.membership.approved.title', [], $locale))
-            ->assertSee('href="'.route('frontend.contact', ['locale' => $locale, 'topic' => 'membership']).'"', false)
+            ->assertSee('href="'.route('frontend.membership.apply', ['locale' => $locale]).'"', false)
             ->assertSee('href="'.route('frontend.contact', ['locale' => $locale, 'topic' => 'partnership']).'"', false)
-            ->assertSee('href="'.route('frontend.contact', ['locale' => $locale, 'topic' => 'support']).'"', false);
+            ->assertSee('href="'.route('frontend.contact', ['locale' => $locale, 'topic' => 'support']).'"', false)
+            ->assertSee('href="'.route('frontend.contact', ['locale' => $locale, 'topic' => 'volunteer']).'"', false);
+    }
+
+    /**
+     * The membership path follows the Center's order: categories, eligibility, benefits,
+     * rights and obligations, the application process, FAQ, and finally the apply button.
+     */
+    #[DataProvider('localesProvider')]
+    public function test_the_membership_section_follows_the_requested_order(string $locale): void
+    {
+        $content = $this->get(route('frontend.membership', ['locale' => $locale]))->assertOk()->getContent();
+        $individual = trans('frontend.membership.individual', [], $locale);
+
+        $markers = [
+            'id="membership-categories"',
+            'id="membership-eligibility"',
+            'id="membership-benefits"',
+            'id="membership-rights"',
+            'id="membership-process"',
+            'id="membership-faq"',
+            'class="fe-btn fe-btn--mint fe-mp-apply__btn" href="'.route('frontend.membership.apply', ['locale' => $locale]).'"',
+            'id="partnerships"',
+        ];
+
+        $positions = array_map(function (string $marker) use ($content): int {
+            $position = strpos($content, $marker);
+            $this->assertNotFalse($position, "Missing {$marker}");
+
+            return $position;
+        }, $markers);
+
+        $sorted = $positions;
+        sort($sorted);
+        $this->assertSame($sorted, $positions);
+
+        foreach (['eligibility_general', 'benefits', 'rights', 'obligations'] as $list) {
+            foreach ($individual[$list] as $item) {
+                $this->assertStringContainsString(e($item), $content);
+            }
+        }
+
+        foreach ($individual['eligibility'] as $conditions) {
+            foreach ($conditions as $condition) {
+                $this->assertStringContainsString(e($condition), $content);
+            }
+        }
+
+        foreach ($individual['faq'] as $item) {
+            $this->assertStringContainsString(e($item['q']), $content);
+            $this->assertStringContainsString(e($item['a']), $content);
+        }
+    }
+
+    public function test_volunteering_is_its_own_section_not_a_membership_category(): void
+    {
+        $categories = array_column(trans('frontend.membership.individual.categories', [], 'ar'), 'key');
+
+        $this->assertSame(['professional', 'associate', 'student', 'honorary'], $categories);
+
+        $content = $this->get(route('frontend.membership', ['locale' => 'ar']))->assertOk()->getContent();
+        $volunteer = strpos($content, 'id="volunteer"');
+
+        $this->assertNotFalse($volunteer);
+        $this->assertGreaterThan(strpos($content, 'id="support"'), $volunteer);
     }
 
     public function test_the_membership_page_is_linked_from_the_navigation_and_footer(): void
@@ -362,7 +425,7 @@ class FrontendPagesTest extends TestCase
      */
     public static function membershipPathsProvider(): array
     {
-        return ['membership' => ['membership'], 'partnerships' => ['partnerships'], 'support' => ['support']];
+        return ['membership' => ['membership'], 'partnerships' => ['partnerships'], 'support' => ['support'], 'volunteer' => ['volunteer']];
     }
 
     #[DataProvider('membershipPathsProvider')]
@@ -401,7 +464,7 @@ class FrontendPagesTest extends TestCase
             ->assertSee(trans('frontend.home_next.media.lead', [], $locale))
             ->assertDontSee('fe-hn-contact', false);
 
-        foreach (['about.path', 'areas.items', 'issues.items', 'knowledge.items', 'join.items'] as $group) {
+        foreach (['about.path', 'areas.groups', 'issues.items', 'knowledge.items', 'join.items'] as $group) {
             foreach (trans('frontend.home_next.'.$group, [], $locale) as $item) {
                 $response->assertSee($item['title']);
             }

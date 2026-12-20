@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Frontend\BlogController;
 use App\Http\Controllers\Frontend\ContactController;
+use App\Http\Controllers\Frontend\MembershipApplicationController;
 use App\Http\Controllers\Frontend\NewsletterController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\PrivateFileController;
@@ -27,14 +28,19 @@ Route::prefix('{locale}')
         Route::get('about', [PageController::class, 'about'])->name('about');
         Route::get('areas', [PageController::class, 'areas'])->name('areas');
         Route::get('programs', [PageController::class, 'programs'])->name('programs');
+        Route::get('programs/{initiative}', [PageController::class, 'initiative'])->whereNumber('initiative')->name('programs.show');
         Route::get('knowledge', [PageController::class, 'knowledge'])->name('knowledge');
         Route::get('media', [PageController::class, 'media'])->name('media');
         Route::get('team', [PageController::class, 'team'])->name('team');
         Route::get('partners', [PageController::class, 'partners'])->name('partners');
         Route::get('governance', [PageController::class, 'governance'])->name('governance');
         Route::get('membership-partnerships', [PageController::class, 'membership'])->name('membership');
-        // The section's three paths also answer on their own short URLs.
-        foreach (['membership', 'partnerships', 'support'] as $path) {
+        Route::get('membership-partnerships/apply', [MembershipApplicationController::class, 'create'])->name('membership.apply');
+        Route::post('membership-partnerships/apply', [MembershipApplicationController::class, 'store'])
+            ->middleware('throttle:5,1')
+            ->name('membership.apply.store');
+        // The section's paths also answer on their own short URLs.
+        foreach (['membership', 'partnerships', 'support', 'volunteer'] as $path) {
             Route::get($path, fn () => redirect()->to(route('frontend.membership').'#'.$path))->name('membership.'.$path);
         }
         Route::get('blog', [BlogController::class, 'index'])->name('blog');

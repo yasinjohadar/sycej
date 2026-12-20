@@ -8,6 +8,20 @@
 
     @php [$purpose, $fields, $journey] = __('frontend.programs.paragraphs'); @endphp
 
+    {{-- Approved initiatives from the admin panel; nothing is shown until one is published. --}}
+    @if ($initiatives->isNotEmpty())
+        <section class="fe-section fe-band" id="initiatives">
+            <div class="fe-shell">
+                <x-frontend::section-head :title="__('frontend.initiative.list_title')" :lead="__('frontend.initiative.list_lead')" data-reveal />
+                <div class="fe-hn-inits">
+                    @foreach ($initiatives as $initiative)
+                        <x-frontend::initiative-card :initiative="$initiative" data-reveal style="--reveal-delay: {{ ($loop->index % 3) * 110 }}ms" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- Same layout as governance: the fields, what each initiative shows, and its stages. --}}
     <section class="fe-section fe-gov">
         <div class="fe-shell">

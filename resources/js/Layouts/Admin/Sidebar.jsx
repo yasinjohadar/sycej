@@ -34,6 +34,9 @@ export default function Sidebar() {
     const isMedia = route().current('admin.media.*');
     const isMediaAppearances = route().current('admin.media-appearances.*');
     const isTeamMembers = route().current('admin.team-members.*');
+    const isMembershipApplications = route().current('admin.membership-applications.*');
+    const isPublications = route().current('admin.publications.*');
+    const isInitiatives = route().current('admin.initiatives.*');
     const isWhatsApp =
         route().current('admin.whatsapp-settings.*') ||
         route().current('admin.whatsapp-instances.*') ||
@@ -192,6 +195,39 @@ export default function Sidebar() {
                                 >
                                     <i className="ri-team-line side-menu__icon" />
                                     <span className="side-menu__label">الفريق والخبرات</span>
+                                </Link>
+                            </li>
+                        )}
+                        {can('admin.publications.list') && (
+                            <li className={`slide${isPublications ? ' active' : ''}`}>
+                                <Link
+                                    href={route('admin.publications.index')}
+                                    className={`side-menu__item${isPublications ? ' active' : ''}`}
+                                >
+                                    <i className="ri-book-open-line side-menu__icon" />
+                                    <span className="side-menu__label">الإصدارات</span>
+                                </Link>
+                            </li>
+                        )}
+                        {can('admin.initiatives.list') && (
+                            <li className={`slide${isInitiatives ? ' active' : ''}`}>
+                                <Link
+                                    href={route('admin.initiatives.index')}
+                                    className={`side-menu__item${isInitiatives ? ' active' : ''}`}
+                                >
+                                    <i className="ri-seedling-line side-menu__icon" />
+                                    <span className="side-menu__label">البرامج والمبادرات</span>
+                                </Link>
+                            </li>
+                        )}
+                        {can('admin.membership-applications.list') && (
+                            <li className={`slide${isMembershipApplications ? ' active' : ''}`}>
+                                <Link
+                                    href={route('admin.membership-applications.index')}
+                                    className={`side-menu__item${isMembershipApplications ? ' active' : ''}`}
+                                >
+                                    <i className="ri-user-star-line side-menu__icon" />
+                                    <span className="side-menu__label">طلبات العضوية</span>
                                 </Link>
                             </li>
                         )}

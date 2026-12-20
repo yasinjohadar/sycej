@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
+use App\Models\Initiative;
+use App\Models\Publication;
 use App\Support\FrontendSite;
 use Illuminate\Contracts\View\View;
 
@@ -30,7 +32,10 @@ class PageController extends Controller
     public function homeNext(): View
     {
         return view('frontend.pages.home-next', [
-            'mediaItems' => FrontendSite::homeMedia(),
+            'issueLinks' => FrontendSite::homeIssues(),
+            'publications' => Publication::query()->published()->latestFirst()->limit(3)->get(),
+            'initiatives' => Initiative::query()->published()->ordered()->limit(3)->get(),
+            'videos' => FrontendSite::latestVideos(3),
             'latestPosts' => BlogPost::query()
                 ->published()
                 ->where('language', app()->getLocale())
@@ -54,7 +59,22 @@ class PageController extends Controller
 
     public function programs(): View
     {
-        return view('frontend.pages.programs');
+        return view('frontend.pages.programs', [
+            'initiatives' => Initiative::query()->published()->ordered()->get(),
+        ]);
+    }
+
+    /**
+     * One approved initiative. Unpublished ones are not found, so a draft never leaks.
+     */
+    public function initiative(Initiative $initiative): View
+    {
+        abort_unless($initiative->is_published, 404);
+
+        return view('frontend.pages.initiative', [
+            'initiative' => $initiative,
+            'others' => Initiative::query()->published()->whereKeyNot($initiative->id)->ordered()->limit(3)->get(),
+        ]);
     }
 
     public function knowledge(): View

@@ -15,6 +15,7 @@ export function emptyMediaAppearance() {
         kind: 'article',
         title: '',
         title_language: 'ar',
+        title_translation: '',
         channel_ar: '',
         channel_en: '',
         url: '',
@@ -31,6 +32,7 @@ export function mediaAppearanceFormData(appearance) {
         kind: appearance.kind,
         title: appearance.title || '',
         title_language: appearance.title_language || 'ar',
+        title_translation: appearance.title_translation || '',
         channel_ar: appearance.channel_ar || '',
         channel_en: appearance.channel_en || '',
         url: appearance.url || '',
@@ -135,6 +137,20 @@ export default function MediaAppearanceForm({ data, setData, errors, processing,
                                 <option value="ar">العربية</option>
                                 <option value="en">English</option>
                             </select>
+                        </Field>
+                        <Field
+                            label={data.title_language === 'ar' ? 'ترجمة العنوان إلى الإنجليزية' : 'ترجمة العنوان إلى العربية'}
+                            error={errors.title_translation}
+                            hint="اختياري — يظهر بدل العنوان الأصلي في نسخة الموقع باللغة الأخرى."
+                            className="col-12"
+                        >
+                            <textarea
+                                rows={2}
+                                dir={data.title_language === 'ar' ? 'ltr' : 'rtl'}
+                                className={`form-control${errors.title_translation ? ' is-invalid' : ''}`}
+                                value={data.title_translation}
+                                onChange={(e) => setData('title_translation', e.target.value)}
+                            />
                         </Field>
 
                         <Field

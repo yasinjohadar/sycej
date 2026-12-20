@@ -527,6 +527,549 @@
     transform: scaleX(-1);
 }
 
+/* ---------- 03 · Areas: three main areas with their fields ---------- */
+
+.fe-hn-area {
+    gap: 14px;
+}
+
+.fe-hn-area__list {
+    display: grid;
+    gap: 10px;
+    margin: 4px 0 6px;
+    padding: 0;
+    list-style: none;
+}
+
+.fe-hn-area__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(230, 240, 241, 0.88);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.fe-hn-area__list .fe-icon {
+    flex: none;
+    margin-block-start: 3px;
+    color: var(--fe-mint-light);
+}
+
+.fe-hn-area__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-block-start: auto;
+    color: var(--fe-mint-light);
+    font-family: var(--fe-font-display);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* The link stretches over the whole card, so the card itself opens the area. */
+.fe-hn-area__more::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+/* ---------- 04 · Issues: picture on top, text and link below ---------- */
+
+.fe-hn-issue {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+}
+
+.fe-hn-issue__visual {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    block-size: 170px;
+    overflow: hidden;
+    padding: 16px 18px;
+    background:
+        radial-gradient(ellipse 80% 90% at 100% 0%, color-mix(in srgb, var(--issue) 28%, transparent), transparent 70%),
+        color-mix(in srgb, var(--issue) 10%, var(--fe-surface));
+}
+
+.fe-hn-issue__visual img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.fe-hn-issue__visual.has-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgba(6, 20, 30, 0.55), transparent 60%);
+}
+
+.fe-hn-issue:hover .fe-hn-issue__visual img {
+    transform: scale(1.05);
+}
+
+.fe-hn-issue__visual .fe-hn-issue__ghost {
+    inset-block-end: -40px;
+    inset-inline-end: -30px;
+    z-index: -1;
+    color: color-mix(in srgb, var(--issue) 22%, transparent);
+}
+
+.fe-hn-issue__visual.has-image .fe-hn-issue__icon {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.fe-hn-issue__body {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    gap: 10px;
+    padding: 20px 22px 24px;
+}
+
+.fe-hn-issue__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-block-start: 4px;
+    color: var(--issue);
+    font-family: var(--fe-font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.fe-hn-issue__more:hover {
+    text-decoration: underline;
+}
+
+/* ---------- 05 · Knowledge: categories row and latest publications ---------- */
+
+.fe-hn-know__list--row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.fe-hn-know__list--row a {
+    background: var(--fe-surface);
+}
+
+.fe-hn-latest {
+    margin-block-start: clamp(30px, 4vw, 44px);
+}
+
+.fe-hn-latest__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-block-end: 20px;
+}
+
+.fe-hn-latest__head h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+}
+
+.fe-hn-latest__head p {
+    margin: 6px 0 0;
+    color: var(--fe-muted);
+}
+
+.fe-hn-pubs,
+.fe-hn-inits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.fe-pub {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--fe-line);
+    border-radius: 20px;
+    background: var(--fe-surface);
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s;
+}
+
+.fe-pub:hover {
+    box-shadow: var(--fe-lift);
+    transform: translateY(-4px);
+}
+
+.fe-pub__cover {
+    position: relative;
+    min-block-size: 170px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--fe-hero-a), var(--fe-hero-b));
+}
+
+.fe-pub__cover img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.fe-pub__placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: rgba(230, 240, 241, 0.7);
+}
+
+.fe-pub__contour {
+    color: rgba(143, 224, 185, 0.18);
+}
+
+.fe-pub__type {
+    position: absolute;
+    inset-block-end: 10px;
+    inset-inline: 8px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #17324d;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.fe-pub__body {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 18px;
+}
+
+.fe-pub__date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--fe-muted);
+    font-size: 0.85rem;
+}
+
+.fe-pub__title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.fe-pub__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-block-start: 4px;
+    color: var(--fe-accent);
+    font-family: var(--fe-font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.fe-pub__link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- 06 · Programs: introduction banner and initiative cards ---------- */
+
+.fe-hn-programs--wide {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 28px;
+}
+
+.fe-hn-programs--wide > div {
+    flex: 1 1 420px;
+}
+
+.fe-hn-programs--wide .fe-hn-head__kicker {
+    margin-block-end: 8px;
+}
+
+.fe-init {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--fe-line);
+    border-radius: 22px;
+    background: var(--fe-surface);
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s;
+}
+
+.fe-init:hover {
+    box-shadow: var(--fe-lift);
+    transform: translateY(-4px);
+}
+
+.fe-init__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: linear-gradient(155deg, var(--fe-hero-a), var(--fe-hero-b));
+}
+
+.fe-init__media img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.fe-init__placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: rgba(230, 240, 241, 0.7);
+}
+
+.fe-init__contour {
+    color: rgba(143, 224, 185, 0.18);
+}
+
+.fe-init__status {
+    position: absolute;
+    inset-block-start: 14px;
+    inset-inline-start: 14px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 6px 16px -6px rgba(6, 20, 30, 0.5);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.fe-init__status::before {
+    content: '';
+    display: inline-block;
+    inline-size: 8px;
+    block-size: 8px;
+    margin-inline-end: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.fe-init__status--proposed {
+    color: #4d6a82;
+}
+
+.fe-init__status--in_progress {
+    color: #9a6514;
+}
+
+.fe-init__status--completed {
+    color: #24734e;
+}
+
+.fe-init__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 22px 22px;
+}
+
+.fe-init__title {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.fe-init__location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--fe-muted);
+    font-size: 0.92rem;
+}
+
+.fe-init__location .fe-icon {
+    color: var(--fe-accent);
+}
+
+.fe-init__summary {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    color: var(--fe-text);
+    font-size: 0.94rem;
+    line-height: 1.8;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.fe-init__more {
+    align-self: flex-start;
+    margin-block-start: auto;
+}
+
+/* ---------- 07 · Media: founder interviews apart from Center news ---------- */
+
+.fe-hn-founder,
+.fe-hn-center {
+    padding: clamp(22px, 3.5vw, 36px);
+    border-radius: 26px;
+}
+
+.fe-hn-founder {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-block-end: 26px;
+    background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(37, 124, 147, 0.4), transparent 65%),
+        linear-gradient(155deg, var(--fe-hero-a), var(--fe-hero-b));
+    color: rgba(230, 240, 241, 0.8);
+}
+
+.fe-hn-founder__dots {
+    z-index: -1;
+    color: rgba(143, 224, 185, 0.14);
+}
+
+.fe-hn-founder .fe-hn-latest__head h3 {
+    color: #fff;
+}
+
+.fe-hn-founder .fe-hn-latest__head h3 .fe-icon {
+    color: var(--fe-mint-light);
+}
+
+.fe-hn-founder .fe-hn-latest__head p {
+    color: rgba(230, 240, 241, 0.72);
+}
+
+.fe-hn-center {
+    border: 1px solid var(--fe-line);
+    background: var(--fe-surface);
+}
+
+.fe-hn-center .fe-hn-latest__head h3 .fe-icon {
+    color: var(--fe-accent);
+}
+
+.fe-hn-center .fe-hn-posts {
+    margin-block-start: 0;
+}
+
+/* ---------- 08 · Get involved: a clear button per path ---------- */
+
+.fe-hn-join {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.fe-hn-joincard h3,
+.fe-hn-joincard p {
+    margin: 0;
+}
+
+.fe-hn-joincard__btn {
+    align-self: flex-start;
+    margin-block-start: auto;
+}
+
+/* ---------- Initiative detail page ---------- */
+
+.fe-initpage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: clamp(22px, 3vw, 36px);
+    align-items: start;
+}
+
+.fe-initpage__image {
+    inline-size: 100%;
+    max-block-size: 460px;
+    margin-block-end: 24px;
+    border-radius: 24px;
+    object-fit: cover;
+}
+
+.fe-initpage__text p {
+    color: var(--fe-text);
+    font-size: 1.08rem;
+    line-height: 2;
+}
+
+.fe-initpage__facts {
+    position: sticky;
+    inset-block-start: calc(var(--fe-header-h) + 20px);
+    padding: 26px;
+    border: 1px solid var(--fe-line);
+    border-radius: 22px;
+    background: var(--fe-surface);
+}
+
+.fe-initpage__facts dl {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+}
+
+.fe-initpage__facts dt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-block-end: 6px;
+    color: var(--fe-muted);
+    font-size: 0.9rem;
+}
+
+.fe-initpage__facts dt .fe-icon {
+    color: var(--fe-accent);
+}
+
+.fe-initpage__facts dd {
+    margin: 0;
+    color: var(--fe-heading);
+    font-family: var(--fe-font-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+}
+
+.fe-initpage__status {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    background: var(--fe-bg);
+    box-shadow: inset 0 0 0 1px var(--fe-line);
+}
+
+@media (max-width: 960px) {
+    .fe-initpage {
+        grid-template-columns: 1fr;
+    }
+
+    .fe-initpage__facts {
+        position: static;
+    }
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
@@ -534,14 +1077,22 @@
         grid-template-columns: 1fr;
     }
 
-    .fe-hn-issues {
+    .fe-hn-issues,
+    .fe-hn-know__list--row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fe-hn-pubs {
+        grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 960px) {
     .fe-hn-areas,
-    .fe-hn-posts {
+    .fe-hn-posts,
+    .fe-hn-inits,
+    .fe-hn-join,
+    .fe-hn-founder .fe-mediagrid--three {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -555,8 +1106,16 @@
     .fe-hn-areas,
     .fe-hn-issues,
     .fe-hn-know__list,
-    .fe-hn-posts {
+    .fe-hn-know__list--row,
+    .fe-hn-posts,
+    .fe-hn-inits,
+    .fe-hn-join,
+    .fe-hn-founder .fe-mediagrid--three {
         grid-template-columns: 1fr;
+    }
+
+    .fe-pub {
+        grid-template-columns: 100px minmax(0, 1fr);
     }
 
     .fe-hn-path__list {

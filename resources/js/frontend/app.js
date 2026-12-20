@@ -58,6 +58,33 @@ function initMenu() {
 
     toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
 
+    // Submenus: the chevron opens its parent's list (the drawer relies on it; on
+    // desktop it is the keyboard and touch path, hover covers the mouse).
+    const submenus = [...nav.querySelectorAll('[data-submenu]')];
+    const setSubmenu = (item, open) => {
+        item.classList.toggle('is-open', open);
+        item.querySelector('[data-submenu-toggle]')?.setAttribute('aria-expanded', String(open));
+    };
+
+    submenus.forEach((item) => {
+        item.querySelector('[data-submenu-toggle]')?.addEventListener('click', () => {
+            const open = !item.classList.contains('is-open');
+            submenus.forEach((other) => other !== item && setSubmenu(other, false));
+            setSubmenu(item, open);
+        });
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!nav.classList.contains('is-open') && !event.target.closest('[data-submenu]')) {
+            submenus.forEach((item) => setSubmenu(item, false));
+        }
+    });
+
+    // A section link inside the drawer (e.g. "Get involved → Support") closes it.
+    nav.querySelectorAll('.fe-nav__sub a[href*="#"]').forEach((link) => {
+        link.addEventListener('click', () => nav.classList.contains('is-open') && setOpen(false));
+    });
+
     document.querySelectorAll('[data-menu-close]').forEach((element) => {
         element.addEventListener('click', () => {
             setOpen(false);
@@ -66,6 +93,10 @@ function initMenu() {
     });
 
     document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            submenus.forEach((item) => setSubmenu(item, false));
+        }
+
         if (event.key === 'Escape' && nav.classList.contains('is-open')) {
             setOpen(false);
             toggle.focus();
@@ -473,6 +504,35 @@ function initVideos() {
     });
 }
 
+/* Land on the linked section (e.g. /membership-partnerships#support), not the page top. */
+function initHashTarget() {
+    const target = () => {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+
+        return id ? document.getElementById(id) : null;
+    };
+
+    const align = () => target()?.scrollIntoView({ block: 'start', behavior: 'auto' });
+
+    if (target()) {
+        window.addEventListener('load', () => window.setTimeout(align, 120), { once: true });
+    }
+}
+
+/* File drop zones (membership CV): show the chosen file's name in place of the prompt. */
+function initFileInputs() {
+    document.querySelectorAll('[data-file-input]').forEach((input) => {
+        const label = input.closest('[data-file-zone]')?.querySelector('[data-file-name]');
+
+        input.addEventListener('change', () => {
+            const file = input.files?.[0];
+            if (label && file) {
+                label.textContent = file.name;
+            }
+        });
+    });
+}
+
 initThemeToggle();
 initMenu();
 initScrollState();
@@ -485,3 +545,5 @@ initAudience();
 initArticle();
 initMediaFilter();
 initVideos();
+initFileInputs();
+initHashTarget();

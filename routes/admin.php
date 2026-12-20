@@ -9,11 +9,14 @@ use App\Http\Controllers\Admin\BlogCategoryController;
 use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\BlogTagController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\InitiativeController;
 use App\Http\Controllers\Admin\MediaAppearanceController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\MembershipApplicationController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\ObservabilityController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\PublicationController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SitePageController;
 use App\Http\Controllers\Admin\SiteSettingController;
@@ -136,6 +139,7 @@ Route::middleware(['auth', 'verified'])
 
         Route::get('site-settings', [SiteSettingController::class, 'edit'])->name('site-settings.edit');
         Route::put('site-settings', [SiteSettingController::class, 'update'])->name('site-settings.update');
+        Route::put('site-settings/home-issues', [SiteSettingController::class, 'updateHomeIssues'])->name('site-settings.home-issues');
 
         Route::resource('site-pages', SitePageController::class)->except(['show']);
         Route::post('site-pages/{site_page}/toggle-publish', [SitePageController::class, 'togglePublish'])
@@ -166,6 +170,22 @@ Route::middleware(['auth', 'verified'])
         Route::resource('team-members', TeamMemberController::class)->except(['show']);
         Route::post('team-members/{team_member}/toggle-publish', [TeamMemberController::class, 'togglePublish'])
             ->name('team-members.toggle-publish');
+
+        Route::resource('publications', PublicationController::class)->except(['show']);
+        Route::post('publications/{publication}/toggle-publish', [PublicationController::class, 'togglePublish'])
+            ->name('publications.toggle-publish');
+
+        Route::resource('initiatives', InitiativeController::class)->except(['show']);
+        Route::post('initiatives/{initiative}/toggle-publish', [InitiativeController::class, 'togglePublish'])
+            ->name('initiatives.toggle-publish');
+
+        Route::get('membership-applications/export', [MembershipApplicationController::class, 'export'])
+            ->name('membership-applications.export');
+        Route::get('membership-applications/{membership_application}/cv', [MembershipApplicationController::class, 'cv'])
+            ->name('membership-applications.cv');
+        Route::post('membership-applications/{membership_application}/review', [MembershipApplicationController::class, 'review'])
+            ->name('membership-applications.review');
+        Route::resource('membership-applications', MembershipApplicationController::class)->only(['index', 'show', 'destroy']);
 
         Route::get('backups/{backup}/status', [BackupController::class, 'status'])->name('backups.status');
         Route::get('backups/{backup}/download', [BackupController::class, 'download'])->name('backups.download');

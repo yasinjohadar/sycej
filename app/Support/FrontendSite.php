@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\BlogCategory;
 use App\Models\MediaAppearance;
 use App\Models\SiteSetting;
 use App\Models\SocialLink;
@@ -149,6 +150,15 @@ class FrontendSite
             $item['channel'] = $english && filled($item['channel_en']) ? $item['channel_en'] : $item['channel_ar'];
             unset($item['channel_ar'], $item['channel_en']);
 
+            // A title is stored in the language it was published in; on the other half
+            // of the site its translation (when entered) is shown instead.
+            $locale = $english ? 'en' : 'ar';
+            if ($item['language'] !== $locale && filled($item['title_translation'] ?? null)) {
+                $item['title'] = $item['title_translation'];
+                $item['language'] = $locale;
+            }
+            unset($item['title_translation']);
+
             return $item;
         }, $items);
 
@@ -191,6 +201,46 @@ class FrontendSite
         }
 
         return array_filter($groups);
+    }
+
+    /**
+     * The newest videos (the founder's TV interviews), most recent first, undated last.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function latestVideos(int $limit = 3): array
+    {
+        $videos = self::media(MediaAppearance::KIND_VIDEO);
+
+        usort($videos, fn (array $a, array $b): int => [$b['date'] !== null, $b['date'], $b['id']] <=> [$a['date'] !== null, $a['date'], $a['id']]);
+
+        return array_slice($videos, 0, $limit);
+    }
+
+    /**
+     * Picture and destination of each home page issue card. A card linked to a blog
+     * category opens its articles and studies; otherwise it opens the areas of work.
+     *
+     * @return array<string, array{image: ?string, url: string, linked: bool}>
+     */
+    public static function homeIssues(): array
+    {
+        $issues = self::settings()->homeIssues();
+
+        $slugs = BlogCategory::query()
+            ->where('is_active', true)
+            ->whereIn('id', array_filter(array_column($issues, 'blog_category_id')))
+            ->pluck('slug', 'id');
+
+        return array_map(function (array $issue) use ($slugs): array {
+            $slug = $issue['blog_category_id'] ? ($slugs[$issue['blog_category_id']] ?? null) : null;
+
+            return [
+                'image' => $issue['image_url'],
+                'url' => $slug ? route('frontend.blog.category', ['slug' => $slug]) : route('frontend.areas').'#research',
+                'linked' => $slug !== null,
+            ];
+        }, $issues);
     }
 
     /**

@@ -20,7 +20,7 @@
         :lead="$hero['lead']"
         :actions="[
             ['href' => route('frontend.about'), 'label' => $hero['about']],
-            ['href' => '#home-areas', 'label' => $hero['areas']],
+            ['href' => '#home-join', 'label' => $hero['join']],
         ]"
     />
 
@@ -83,37 +83,37 @@
         </div>
     </section>
 
-    {{-- 03 · Areas of work: three pillars, six numbered areas. --}}
+    {{-- 03 · Areas of work: three main areas, each listing the fields it covers and opening its own section. --}}
     <section class="fe-section fe-section--ink fe-hn-anchor" id="home-areas">
         @include('frontend.partials.contour', ['class' => 'fe-section__contour'])
         <div class="fe-shell">
             <header class="fe-hn-head" data-reveal>
                 <p class="fe-hn-head__kicker"><span class="fe-hn-num">03</span>{{ $copy['areas']['title'] }}</p>
-                <ul class="fe-hn-pillars">
-                    @foreach ($copy['areas']['pillars'] as $pillar)
-                        <li>{{ $pillar }}</li>
-                    @endforeach
-                </ul>
+                <p class="fe-hn-head__lead">{{ $copy['areas']['lead'] }}</p>
             </header>
 
             <ol class="fe-hn-areas">
-                @foreach ($copy['areas']['items'] as $area)
-                    <li class="fe-hn-area" data-reveal data-spotlight style="--reveal-delay: {{ ($loop->index % 3) * 110 }}ms">
+                @foreach ($copy['areas']['groups'] as $group)
+                    <li class="fe-hn-area" data-reveal data-spotlight style="--reveal-delay: {{ $loop->index * 110 }}ms">
                         <span class="fe-hn-area__num" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>
-                        <span class="fe-hn-area__icon"><x-frontend::icon :name="$area['icon']" :size="28" /></span>
-                        <h3>{{ $area['title'] }}</h3>
-                        @foreach ($area['points'] as $point)
-                            <p>{{ $point }}</p>
-                        @endforeach
+                        <span class="fe-hn-area__icon"><x-frontend::icon :name="$group['icon']" :size="28" /></span>
+                        <h3>{{ $group['title'] }}</h3>
+                        <ul class="fe-hn-area__list">
+                            @foreach ($group['items'] as $item)
+                                <li><x-frontend::icon :name="$item['icon']" :size="18" /><span>{{ $item['title'] }}</span></li>
+                            @endforeach
+                        </ul>
+                        <a class="fe-hn-area__more" href="{{ route('frontend.areas') }}#{{ $group['key'] }}">
+                            {{ $copy['areas']['more'] }}
+                            <svg class="fe-hn-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
                     </li>
                 @endforeach
             </ol>
-
-            <a class="fe-btn fe-btn--glass" href="{{ route('frontend.areas') }}">{{ __('frontend.ui.explore_areas') }}</a>
         </div>
     </section>
 
-    {{-- 04 · Environmental issues in Syria. --}}
+    {{-- 04 · Environmental issues in Syria: the four cards, each with its picture and its articles and studies. --}}
     <section class="fe-section">
         <div class="fe-shell">
             <header class="fe-hn-head" data-reveal>
@@ -123,11 +123,24 @@
 
             <div class="fe-hn-issues">
                 @foreach ($copy['issues']['items'] as $issue)
+                    @php $link = $issueLinks[$issue['key']] ?? ['image' => null, 'url' => route('frontend.areas'), 'linked' => false]; @endphp
                     <article class="fe-hn-issue fe-hn-issue--{{ $issue['tone'] }}" data-reveal data-spotlight style="--reveal-delay: {{ $loop->index * 100 }}ms">
-                        <x-frontend::icon :name="$issue['icon']" :size="150" class="fe-hn-issue__ghost" />
-                        <span class="fe-hn-issue__icon"><x-frontend::icon :name="$issue['icon']" :size="28" /></span>
-                        <h3>{{ $issue['title'] }}</h3>
-                        <p>{{ $issue['body'] }}</p>
+                        <div @class(['fe-hn-issue__visual', 'has-image' => $link['image']])>
+                            @if ($link['image'])
+                                <img src="{{ $link['image'] }}" alt="" loading="lazy">
+                            @else
+                                <x-frontend::icon :name="$issue['icon']" :size="150" class="fe-hn-issue__ghost" />
+                            @endif
+                            <span class="fe-hn-issue__icon"><x-frontend::icon :name="$issue['icon']" :size="26" /></span>
+                        </div>
+                        <div class="fe-hn-issue__body">
+                            <h3>{{ $issue['title'] }}</h3>
+                            <p>{{ $issue['body'] }}</p>
+                            <a class="fe-hn-issue__more" href="{{ $link['url'] }}">
+                                {{ $copy['issues']['more'] }}
+                                <svg class="fe-hn-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </a>
+                        </div>
                     </article>
                 @endforeach
             </div>
@@ -136,68 +149,116 @@
         </div>
     </section>
 
-    {{-- 05 · Knowledge, beside 06 · Programs. --}}
+    {{-- 05 · Knowledge & publications: the four categories, then the three newest publications when there are any. --}}
     <section class="fe-section fe-band">
-        <div class="fe-shell fe-hn-duo">
-            <article class="fe-hn-know" data-reveal>
+        <div class="fe-shell">
+            <header class="fe-hn-head" data-reveal>
                 <p class="fe-hn-head__kicker"><span class="fe-hn-num">05</span>{{ $copy['knowledge']['title'] }}</p>
                 <p class="fe-hn-head__lead">{{ $copy['knowledge']['lead'] }}</p>
-                <ul class="fe-hn-know__list">
-                    @foreach ($copy['knowledge']['items'] as $item)
-                        <li>
-                            <a href="{{ route('frontend.knowledge') }}" data-spotlight>
-                                <span class="fe-hn-know__icon"><x-frontend::icon :name="$item['icon']" :size="24" /></span>
-                                <span>{{ $item['title'] }}</span>
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
-            </article>
+            </header>
 
-            <article class="fe-hn-programs" data-reveal style="--reveal-delay: 140ms">
-                @include('frontend.partials.contour', ['class' => 'fe-hn-programs__dots'])
-                <p class="fe-hn-head__kicker"><span class="fe-hn-num">06</span>{{ $copy['programs']['title'] }}</p>
-                <span class="fe-hn-programs__icon"><x-frontend::icon name="programs" :size="34" /></span>
-                <p>{{ $copy['programs']['lead'] }}</p>
-                <a class="fe-btn fe-btn--mint" href="{{ route('frontend.programs') }}">{{ $copy['programs']['cta'] }}</a>
-            </article>
+            <ul class="fe-hn-know__list fe-hn-know__list--row" data-reveal>
+                @foreach ($copy['knowledge']['items'] as $item)
+                    <li>
+                        <a href="{{ route('frontend.knowledge') }}" data-spotlight>
+                            <span class="fe-hn-know__icon"><x-frontend::icon :name="$item['icon']" :size="24" /></span>
+                            <span>{{ $item['title'] }}</span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+
+            @if ($publications->isNotEmpty())
+                <div class="fe-hn-latest" id="home-publications">
+                    <div class="fe-hn-latest__head" data-reveal>
+                        <h3>{{ $copy['knowledge']['latest_title'] }}</h3>
+                        <a class="fe-textlink" href="{{ route('frontend.knowledge') }}">{{ $copy['knowledge']['all'] }}</a>
+                    </div>
+                    <div class="fe-hn-pubs">
+                        @foreach ($publications as $publication)
+                            <x-frontend::publication-card :publication="$publication" data-reveal style="--reveal-delay: {{ $loop->index * 110 }}ms" />
+                        @endforeach
+                    </div>
+                </div>
+            @endif
         </div>
     </section>
 
-    {{-- 07 · The Center in the media: videos and interviews, articles and news. --}}
+    {{-- 06 · Programs & initiatives: the introduction, then up to three approved initiatives. --}}
     <section class="fe-section">
+        <div class="fe-shell">
+            <article class="fe-hn-programs fe-hn-programs--wide" data-reveal>
+                @include('frontend.partials.contour', ['class' => 'fe-hn-programs__dots'])
+                <span class="fe-hn-programs__icon"><x-frontend::icon name="programs" :size="34" /></span>
+                <div>
+                    <p class="fe-hn-head__kicker"><span class="fe-hn-num">06</span>{{ $copy['programs']['title'] }}</p>
+                    <p>{{ $copy['programs']['lead'] }}</p>
+                </div>
+                <a class="fe-btn fe-btn--mint" href="{{ route('frontend.programs') }}">{{ $copy['programs']['cta'] }}</a>
+            </article>
+
+            @if ($initiatives->isNotEmpty())
+                <div class="fe-hn-latest">
+                    <div class="fe-hn-latest__head" data-reveal>
+                        <h3>{{ $copy['programs']['latest_title'] }}</h3>
+                    </div>
+                    <div class="fe-hn-inits">
+                        @foreach ($initiatives as $initiative)
+                            <x-frontend::initiative-card :initiative="$initiative" data-reveal style="--reveal-delay: {{ $loop->index * 110 }}ms" />
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </div>
+    </section>
+
+    {{-- 07 · Media: the founder's TV interviews kept visibly apart from the Center's own news and activities. --}}
+    <section class="fe-section fe-band">
         <div class="fe-shell">
             <header class="fe-hn-head" data-reveal>
                 <p class="fe-hn-head__kicker"><span class="fe-hn-num">07</span>{{ $copy['media']['title'] }}</p>
                 <p class="fe-hn-head__lead">{{ $copy['media']['lead'] }}</p>
             </header>
 
-            <div class="fe-grid2 fe-hn-medialinks">
-                <x-frontend::link-card :href="route('frontend.media')" :title="$copy['media']['videos']" icon="media" data-reveal />
-                <x-frontend::link-card :href="route('frontend.blog')" :title="$copy['media']['articles']" icon="blog" data-reveal style="--reveal-delay: 120ms" />
-            </div>
-
-            @if (count($mediaItems))
-                <x-frontend::notice data-reveal>{{ __('frontend.ui.founder_media') }}</x-frontend::notice>
-                <div class="fe-mediagrid fe-mediagrid--three">
-                    @foreach (array_slice($mediaItems, 0, 3) as $item)
-                        <x-frontend::media-card :item="$item" data-reveal style="--reveal-delay: {{ $loop->index * 120 }}ms" />
-                    @endforeach
+            @if (count($videos))
+                <div class="fe-hn-founder" data-reveal>
+                    @include('frontend.partials.contour', ['class' => 'fe-hn-founder__dots'])
+                    <div class="fe-hn-latest__head">
+                        <div>
+                            <h3><x-frontend::icon name="media" :size="24" />{{ $copy['media']['founder_title'] }}</h3>
+                            <p>{{ $copy['media']['founder_lead'] }}</p>
+                        </div>
+                        <a class="fe-btn fe-btn--glass" href="{{ route('frontend.media') }}">{{ $copy['media']['all_videos'] }}</a>
+                    </div>
+                    <div class="fe-mediagrid fe-mediagrid--three">
+                        @foreach ($videos as $item)
+                            <x-frontend::media-card :item="$item" data-reveal style="--reveal-delay: {{ $loop->index * 120 }}ms" />
+                        @endforeach
+                    </div>
                 </div>
             @endif
 
             @if ($latestPosts->isNotEmpty())
-                <div class="fe-hn-posts">
-                    @foreach ($latestPosts as $post)
-                        <x-frontend::post-card :post="$post" variant="row" data-reveal style="--reveal-delay: {{ $loop->index * 110 }}ms" />
-                    @endforeach
+                <div class="fe-hn-center" data-reveal>
+                    <div class="fe-hn-latest__head">
+                        <div>
+                            <h3><x-frontend::icon name="blog" :size="24" />{{ $copy['media']['center_title'] }}</h3>
+                            <p>{{ $copy['media']['center_lead'] }}</p>
+                        </div>
+                        <a class="fe-btn fe-btn--primary" href="{{ route('frontend.blog') }}">{{ $copy['media']['all_posts'] }}</a>
+                    </div>
+                    <div class="fe-hn-posts">
+                        @foreach ($latestPosts as $post)
+                            <x-frontend::post-card :post="$post" data-reveal style="--reveal-delay: {{ $loop->index * 110 }}ms" />
+                        @endforeach
+                    </div>
                 </div>
             @endif
         </div>
     </section>
 
-    {{-- 08 · Get involved: the three paths of the membership & partnerships section. --}}
-    <section class="fe-section fe-section--ink">
+    {{-- 08 · Get involved: each path has its own button straight to its section of the membership page. --}}
+    <section class="fe-section fe-section--ink fe-hn-anchor" id="home-join">
         @include('frontend.partials.contour', ['class' => 'fe-section__contour'])
         <div class="fe-shell">
             <header class="fe-hn-head" data-reveal>
@@ -205,18 +266,18 @@
                 <p class="fe-hn-head__lead">{{ $copy['join']['lead'] }}</p>
             </header>
 
-            <div class="fe-mp-paths">
+            <div class="fe-hn-join">
                 @foreach ($copy['join']['items'] as $path)
-                    <a class="fe-mp-path" href="{{ route('frontend.membership') }}#{{ $path['key'] }}" data-reveal data-spotlight style="--reveal-delay: {{ $loop->index * 110 }}ms; --tone: var(--fe-tone-{{ $loop->iteration }})">
+                    <article class="fe-mp-path fe-hn-joincard" data-reveal data-spotlight style="--reveal-delay: {{ $loop->index * 110 }}ms; --tone: var(--fe-tone-{{ $loop->iteration }})">
                         <span class="fe-mp-path__num" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>
                         <span class="fe-mp-path__icon"><x-frontend::icon :name="$path['icon']" :size="30" /></span>
-                        <span class="fe-mp-path__title">{{ $path['title'] }}</span>
-                        <span class="fe-mp-path__body">{{ $path['body'] }}</span>
-                        <span class="fe-mp-path__more">
-                            {{ $path['cta'] }}
+                        <h3 class="fe-mp-path__title">{{ $path['title'] }}</h3>
+                        <p class="fe-mp-path__body">{{ $path['body'] }}</p>
+                        <a class="fe-btn fe-btn--mint fe-hn-joincard__btn" href="{{ route('frontend.membership') }}#{{ $path['key'] }}">
+                            <span>{{ $path['cta'] }}</span>
                             <svg class="fe-hn-arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                        </span>
-                    </a>
+                        </a>
+                    </article>
                 @endforeach
             </div>
         </div>

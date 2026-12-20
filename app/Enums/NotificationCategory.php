@@ -8,6 +8,7 @@ enum NotificationCategory: string
     case WhatsApp = 'whatsapp';
     case Blog = 'blog';
     case Users = 'users';
+    case Membership = 'membership';
     case System = 'system';
 
     public function label(): string
@@ -17,6 +18,7 @@ enum NotificationCategory: string
             self::WhatsApp => 'واتساب',
             self::Blog => 'المدونة',
             self::Users => 'المستخدمون والصلاحيات',
+            self::Membership => 'طلبات العضوية',
             self::System => 'النظام',
         };
     }
@@ -31,6 +33,7 @@ enum NotificationCategory: string
             self::WhatsApp => 'ri-whatsapp-line',
             self::Blog => 'ri-article-line',
             self::Users => 'ri-group-line',
+            self::Membership => 'ri-user-star-line',
             self::System => 'ri-settings-4-line',
         };
     }
@@ -42,6 +45,7 @@ enum NotificationCategory: string
             self::WhatsApp => 'admin-badge-success',
             self::Blog => 'admin-badge-warning',
             self::Users => 'admin-badge-info',
+            self::Membership => 'admin-badge-success',
             self::System => 'admin-badge-muted',
         };
     }

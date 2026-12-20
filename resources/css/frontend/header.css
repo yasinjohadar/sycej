@@ -322,7 +322,7 @@ html[lang='en'] .fe-nav__list a {
     font-size: 0.8rem;
 }
 
-/* Twelve links share the row; tighten them on narrower desktops. */
+/* Eight entries share the row; tighten them on narrower desktops. */
 @media (max-width: 1360px) {
     .fe-nav__list a {
         padding-inline: 7px;
@@ -359,6 +359,95 @@ html[lang='en'] .fe-nav__item--home {
     border-radius: 50%;
     background: var(--fe-mint);
     box-shadow: 0 0 10px var(--fe-mint);
+}
+
+/* ---------- Submenus (desktop: dropdown under the parent) ---------- */
+
+.fe-nav__item--parent {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.fe-nav__item--parent > a {
+    padding-inline-end: 4px;
+}
+
+.fe-nav__item--parent.is-active > a {
+    background: rgba(82, 173, 132, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(143, 224, 185, 0.28);
+    color: #fff;
+    font-weight: 600;
+}
+
+.fe-nav__toggle {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(230, 240, 241, 0.7);
+    cursor: pointer;
+    transition: transform 0.25s, color 0.25s, background 0.25s;
+}
+
+.fe-nav__toggle:hover,
+.fe-nav__toggle:focus-visible {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.fe-nav__item--parent.is-open .fe-nav__toggle {
+    transform: rotate(180deg);
+}
+
+.fe-nav__sub {
+    position: absolute;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-start: 0;
+    z-index: 80;
+    display: grid;
+    gap: 2px;
+    min-inline-size: 220px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid rgba(143, 224, 185, 0.18);
+    border-radius: 16px;
+    background: linear-gradient(170deg, #17324d, #0c1e2e);
+    box-shadow: 0 24px 50px -20px rgba(5, 16, 24, 0.7);
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+/* A bridge over the gap so the pointer can travel from the parent into the panel. */
+.fe-nav__sub::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: -10px;
+    block-size: 10px;
+}
+
+.fe-nav__item--parent:hover > .fe-nav__sub,
+.fe-nav__item--parent:focus-within > .fe-nav__sub,
+.fe-nav__item--parent.is-open > .fe-nav__sub {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.fe-nav__sub a,
+html[lang='en'] .fe-nav__sub a {
+    display: flex;
+    padding: 9px 14px;
+    border-radius: 11px;
+    font-size: 0.88rem;
 }
 
 /* ---------- Navigation (tablet & phone: drawer) ---------- */
@@ -430,6 +519,54 @@ html[lang='en'] .fe-nav__item--home {
         padding: 13px 16px;
         border-radius: 14px;
         font-size: 1.02rem;
+    }
+
+    /* In the drawer a parent's children open in place, below it. */
+    .fe-nav__item--parent {
+        flex-wrap: wrap;
+    }
+
+    .fe-nav__item--parent > a {
+        flex: 1;
+        padding-inline-end: 16px;
+    }
+
+    .fe-nav__toggle {
+        inline-size: 40px;
+        block-size: 40px;
+    }
+
+    .fe-nav__sub {
+        position: static;
+        display: none;
+        flex-basis: 100%;
+        min-inline-size: 0;
+        margin-block: 4px 6px;
+        padding: 4px;
+        padding-inline-start: 14px;
+        border: 0;
+        border-inline-start: 2px solid rgba(143, 224, 185, 0.25);
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .fe-nav__item--parent:hover > .fe-nav__sub,
+    .fe-nav__item--parent:focus-within > .fe-nav__sub {
+        display: none;
+    }
+
+    .fe-nav__item--parent.is-open > .fe-nav__sub {
+        display: grid;
+    }
+
+    .fe-nav__sub a,
+    html[lang='en'] .fe-nav__sub a {
+        padding: 10px 14px;
+        font-size: 0.96rem;
     }
 
     .fe-nav-scrim:not([hidden]) {

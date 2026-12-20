@@ -4,7 +4,84 @@ import SocialLinksEditor from '@/Components/Admin/SocialLinksEditor';
 import useCan from '@/hooks/useCan';
 import { useForm } from '@inertiajs/react';
 
-export default function Edit({ setting, socialLinks, iconOptions, flash }) {
+/**
+ * The four "Environmental issues in Syria" cards on the home page: a picture each and
+ * the blog category holding its articles and studies. Saved on its own, apart from
+ * the main settings form.
+ */
+function HomeIssuesPanel({ homeIssues, issueOptions, blogCategories, canEdit }) {
+    const { data, setData, put, processing, errors } = useForm({
+        issues: Object.fromEntries(
+            issueOptions.map(({ key }) => [
+                key,
+                {
+                    image_url: homeIssues[key]?.image_url || '',
+                    blog_category_id: homeIssues[key]?.blog_category_id ?? '',
+                },
+            ]),
+        ),
+    });
+
+    const setIssue = (key, field, value) => setData('issues', { ...data.issues, [key]: { ...data.issues[key], [field]: value } });
+
+    return (
+        <form
+            onSubmit={(e) => {
+                e.preventDefault();
+                put(route('admin.site-settings.home-issues'), { preserveScroll: true });
+            }}
+        >
+            <AdminPanel title="قضايا البيئة في الصفحة الرئيسية" icon="ri-image-line" className="mb-3">
+                <p className="text-muted small mb-3">
+                    صورة لكل بطاقة من بطاقات «القضايا البيئية في سوريا»، والتصنيف الذي تُنشر فيه المقالات والدراسات المتعلقة بها؛
+                    يفتح زر البطاقة ذلك التصنيف في المدونة.
+                </p>
+                <div className="row g-4">
+                    {issueOptions.map(({ key, title }) => (
+                        <div key={key} className="col-md-6">
+                            <div className="border rounded-3 p-3 h-100">
+                                <strong className="d-block mb-2">{title}</strong>
+                                <MediaField
+                                    label="صورة البطاقة"
+                                    previewUrl={data.issues[key].image_url || null}
+                                    error={errors[`issues.${key}.image_url`]}
+                                    allowUpload={false}
+                                    disabled={!canEdit}
+                                    onPick={(item) => setIssue(key, 'image_url', item.url)}
+                                    onClear={() => setIssue(key, 'image_url', '')}
+                                />
+                                <label className="form-label">المقالات والدراسات المرتبطة</label>
+                                <select
+                                    className={`form-select${errors[`issues.${key}.blog_category_id`] ? ' is-invalid' : ''}`}
+                                    value={data.issues[key].blog_category_id}
+                                    disabled={!canEdit}
+                                    onChange={(e) => setIssue(key, 'blog_category_id', e.target.value)}
+                                >
+                                    <option value="">— بلا ربط (يفتح صفحة مجالات العمل) —</option>
+                                    {blogCategories.map((category) => (
+                                        <option key={category.id} value={category.id}>
+                                            {category.name}
+                                        </option>
+                                    ))}
+                                </select>
+                                {errors[`issues.${key}.blog_category_id`] && (
+                                    <div className="invalid-feedback d-block">{errors[`issues.${key}.blog_category_id`]}</div>
+                                )}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                {canEdit && (
+                    <button type="submit" className="btn btn-primary mt-3" disabled={processing}>
+                        حفظ صور القضايا وروابطها
+                    </button>
+                )}
+            </AdminPanel>
+        </form>
+    );
+}
+
+export default function Edit({ setting, socialLinks, iconOptions, homeIssues, issueOptions, blogCategories, flash }) {
     const { can } = useCan();
     const { data, setData, post, processing, errors } = useForm({
         site_name: setting.site_name || '',
@@ -305,6 +382,15 @@ export default function Edit({ setting, socialLinks, iconOptions, flash }) {
                     </button>
                 )}
             </form>
+
+            <div className="mt-4">
+                <HomeIssuesPanel
+                    homeIssues={homeIssues}
+                    issueOptions={issueOptions}
+                    blogCategories={blogCategories}
+                    canEdit={can('admin.site-settings.edit')}
+                />
+            </div>
         </AdminUiPage>
     );
 }

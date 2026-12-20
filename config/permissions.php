@@ -111,6 +111,34 @@ return [
                         'admin.team-members.delete' => 'حذف أعضاء الفريق',
                     ],
                 ],
+                'publications' => [
+                    'label' => 'المعرفة والإصدارات',
+                    'permissions' => [
+                        'admin.publications.list' => 'عرض الإصدارات',
+                        'admin.publications.create' => 'إضافة إصدار',
+                        'admin.publications.edit' => 'تعديل الإصدارات ونشرها',
+                        'admin.publications.delete' => 'حذف الإصدارات',
+                    ],
+                ],
+                'initiatives' => [
+                    'label' => 'البرامج والمبادرات',
+                    'permissions' => [
+                        'admin.initiatives.list' => 'عرض المبادرات',
+                        'admin.initiatives.create' => 'إضافة مبادرة',
+                        'admin.initiatives.edit' => 'تعديل المبادرات ونشرها',
+                        'admin.initiatives.delete' => 'حذف المبادرات',
+                    ],
+                ],
+                'membership-applications' => [
+                    'label' => 'طلبات العضوية',
+                    'permissions' => [
+                        'admin.membership-applications.list' => 'عرض طلبات العضوية',
+                        'admin.membership-applications.show' => 'عرض تفاصيل طلب العضوية وتنزيل السيرة الذاتية',
+                        'admin.membership-applications.edit' => 'قبول طلبات العضوية أو رفضها',
+                        'admin.membership-applications.delete' => 'حذف طلبات العضوية',
+                        'admin.membership-applications.export' => 'تصدير طلبات العضوية إلى Excel',
+                    ],
+                ],
                 'blog' => [
                     'label' => 'المدونة',
                     'permissions' => [

@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Cache;
  * @property string $kind
  * @property string $title
  * @property string $title_language
+ * @property ?string $title_translation
  * @property string $channel_ar
  * @property ?string $channel_en
  * @property string $url
@@ -45,6 +46,7 @@ class MediaAppearance extends Model
         'kind',
         'title',
         'title_language',
+        'title_translation',
         'channel_ar',
         'channel_en',
         'url',
@@ -141,6 +143,7 @@ class MediaAppearance extends Model
             'kind' => $this->kind,
             'title' => $this->title,
             'language' => $this->title_language,
+            'title_translation' => $this->title_translation,
             'channel_ar' => $this->channel_ar,
             'channel_en' => $this->channel_en,
             'url' => $this->url,
@@ -161,6 +164,7 @@ class MediaAppearance extends Model
             'kind' => $this->kind,
             'title' => $this->title,
             'title_language' => $this->title_language,
+            'title_translation' => $this->title_translation,
             'channel_ar' => $this->channel_ar,
             'channel_en' => $this->channel_en,
             'url' => $this->url,

@@ -136,6 +136,7 @@ class MediaAppearanceController extends Controller implements HasMiddleware
         return [
             ...$data,
             'channel_en' => filled($data['channel_en'] ?? null) ? $data['channel_en'] : null,
+            'title_translation' => filled($data['title_translation'] ?? null) ? $data['title_translation'] : null,
             'image_url' => filled($data['image_url'] ?? null) ? $data['image_url'] : null,
             'is_published' => $request->boolean('is_published'),
             'is_featured' => $request->boolean('is_featured'),

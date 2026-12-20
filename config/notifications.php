@@ -51,6 +51,7 @@ return [
         'whatsapp' => ['database', 'broadcast'],
         'blog' => ['database', 'broadcast'],
         'users' => ['database', 'broadcast'],
+        'membership' => ['database', 'broadcast', 'mail'],
         'system' => ['database', 'broadcast', 'mail'],
     ],
 

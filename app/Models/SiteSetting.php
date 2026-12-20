@@ -26,12 +26,14 @@ class SiteSetting extends Model
         'address_en',
         'website',
         'footer_text',
+        'home_issues',
     ];
 
     protected function casts(): array
     {
         return [
             'whatsapp_float_enabled' => 'boolean',
+            'home_issues' => 'array',
         ];
     }
 
@@ -50,6 +52,26 @@ class SiteSetting extends Model
                 'site_name_en' => config('app.name', 'Admin'),
             ]
         );
+    }
+
+    /**
+     * Picture and linked blog category for every home page issue card, keyed by card.
+     *
+     * @return array<string, array{image_url: ?string, blog_category_id: ?int}>
+     */
+    public function homeIssues(): array
+    {
+        $stored = is_array($this->home_issues) ? $this->home_issues : [];
+        $issues = [];
+
+        foreach (config('frontend.home_issues') as $key) {
+            $issues[$key] = [
+                'image_url' => filled($stored[$key]['image_url'] ?? null) ? (string) $stored[$key]['image_url'] : null,
+                'blog_category_id' => filled($stored[$key]['blog_category_id'] ?? null) ? (int) $stored[$key]['blog_category_id'] : null,
+            ];
+        }
+
+        return $issues;
     }
 
     public function logoUrl(): ?string
